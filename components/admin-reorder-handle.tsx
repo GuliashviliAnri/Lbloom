@@ -65,5 +65,5 @@ export default function AdminReorderHandle<T extends {id?:unknown}>({id,title,ro
   if(!['ArrowUp','ArrowDown','Home','End'].includes(event.key))return;event.preventDefault();const index=rows.findIndex(row=>String(row.id)===id);const nextIndex=event.key==='Home'?0:event.key==='End'?rows.length-1:index+(event.key==='ArrowUp'?-1:1);if(nextIndex<0||nextIndex>=rows.length||nextIndex===index)return;
   const next=[...rows];const [item]=next.splice(index,1);next.splice(nextIndex,0,item);onChange(next);onSave(next,rows);
  }
- return <button type="button" className={'admin-reorder-handle'+(active?' is-dragging':'')} disabled={disabled} aria-label={title+' — გადაადგილება'} title="გადაათრიეთ ან გამოიყენეთ ↑ / ↓" aria-pressed={active} onPointerDown={start} onPointerMove={move} onPointerUp={event=>finish(false,event)} onPointerCancel={()=>finish(true)} onKeyDown={keyboard}><GripVertical size={21}/></button>;
+ return <button type="button" className={'admin-reorder-handle'+(active?' is-dragging':'')} disabled={disabled} aria-label={title+': გადაადგილება'} title="გადაათრიეთ ან გამოიყენეთ ↑ / ↓" aria-pressed={active} onPointerDown={start} onPointerMove={move} onPointerUp={event=>finish(false,event)} onPointerCancel={()=>finish(true)} onKeyDown={keyboard}><GripVertical size={21}/></button>;
 }

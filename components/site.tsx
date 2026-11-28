@@ -9,13 +9,13 @@ import {PlantCareChips,PlantCareSection,FurnitureDetailsSection} from './plant-c
 import {hasText} from '@/lib/plant-care';
 import DirectionIcon from './direction-icon';
 import {WhatsAppIcon,MessengerIcon} from './contact-icons';
-import StoryDate from './story-date';
+
 import ProductGallery from './product-gallery';
 import Price from './price';
 import {hasDiscount} from '@/lib/pricing';
 import SocialLinks from './social-links';
 import {heightInCentimeters} from '@/lib/measurements';
-import {usePathname} from 'next/navigation';import {useState,useRef,useId} from 'react';import {Menu,X,Phone,Clock,MapPin,Flame} from 'lucide-react';import type {Item,Service,Settings,GardenStory} from '@/lib/types';
+import {usePathname} from 'next/navigation';import {useState,useRef,useId} from 'react';import {Menu,X,Phone,Clock,MapPin,Flame,Truck} from 'lucide-react';import type {Item,Service,Settings} from '@/lib/types';
 const nav=[['მთავარი','/'],['საბაღე ამბები','/garden-stories'],['მცენარეები','/plants'],['ეზოს ავეჯი','/furniture'],['სერვისები','/services'],['კონტაქტი','/contact']];
 export function Button({href,children,secondary=false}:{href:string;children:React.ReactNode;secondary?:boolean}){return <a className={'button '+(secondary?'secondary':'')} href={href}>{children}</a>}
 export function Header({settings:s}:{settings:Settings}){
@@ -53,26 +53,35 @@ export function SectionHeader({title,link,label,level=2}:{title:string;link?:str
 export function ProductCard({item,furniture=false,priority}:{item:Item;furniture?:boolean;priority?:'high'|'eager'}){return <div className="garden-product-shell"><a className={'product-card '+(furniture?'furniture-card':'plant-card')} href={(furniture?'/furniture/':'/plants/')+item.slug}><div className="product-image"><ResponsiveImage src={item.image_url} alt={item.name} width={600} height={600} loading={priority?'eager':'lazy'} fetchPriority={priority==='high'?'high':undefined}/>{hasDiscount(item.price,item.sale_price)&&<span className="discount-badge"><span className="discount-badge-label"><Flame size={16} fill="currentColor" aria-hidden="true"/>ფასდაკლება</span>{Math.floor((item.price!-item.sale_price!)/item.price!*100)>=1&&<strong className="discount-badge-percent">−{Math.floor((item.price!-item.sale_price!)/item.price!*100)}%</strong>}</span>}</div><div className="product-body"><h3>{item.name}</h3>{furniture?<p>{item.dimensions_or_set_details}</p>:<><p className="product-description">{item.description.split(/(?<=[.!?])\s+/)[0]}</p>{itemVariants(item).length>0?<p className="product-height"><span>ზომები:</span> {itemVariants(item).map(v=>v.size).join(' · ')}</p>:<p className="product-height"><span>სიმაღლე:</span> {heightInCentimeters(item.height??'')}</p>}</>}<div className="product-bottom"><Price price={item.price} salePrice={item.sale_price} from={itemVariants(item).length>1}/><span className="view">ნახვა <DirectionIcon/></span></div></div></a><GardenAddButton item={item} furniture={furniture} compact/></div>}
 export function FurnitureCard({item,priority}:{item:Item;priority?:'high'|'eager'}){return <ProductCard item={item} furniture priority={priority}/>}
 export function ServiceCard({service:s}:{service:Service}){return <a href={'/services/'+s.slug} className="service-card"><ResponsiveImage src={s.image_url} alt={s.title} loading="lazy"/><div><h3>{s.title}</h3><p>{s.description}</p><span className="service-view">ნახვა <DirectionIcon/></span></div></a>}
-export function GardenStoryCard({story:s}:{story:GardenStory}){return <a href={'/garden-stories/'+s.slug} className="story-card"><ResponsiveImage src={s.image_url} alt={s.title} loading="lazy"/><div><span className="story-label">საბაღე რჩევები</span><StoryDate value={s.created_at}/><h3>{s.title}</h3><p>{s.excerpt}</p><span className="text-link">წაიკითხე</span></div></a>}
-export function LocationSection({settings:s,title="ლოკაცია",headingLevel=2}:{settings:Settings;title?:string;headingLevel?:1|2}){
- return <section className="location-section" id="location"><div className="container"><SectionHeader title={title} level={headingLevel}/>
-  <div className="location-grid">
-   <div className="location-copy"><span className="location-kicker">გვეწვიეთ ან მოგვწერეთ</span><h3 className="location-brand">LBLOOM საბაღე ცენტრი</h3>
+/** The one Google map used by the home contact block, /contact and /location, with the green route bar under it. */
+export function LocationMap({settings:s}:{settings:Settings}){
+ // Only Google's own embed address goes into the frame.
+ const embed=/^https:\/\/(www\.)?google\.com\/maps\/embed\?/.test(s.google_maps_embed_url)||/^https:\/\/maps\.google\.com\/maps\?/.test(s.google_maps_embed_url)?s.google_maps_embed_url:'';
+ return <div className="location-map-panel"><div className="map">
+  {embed?<iframe title="Lbloom ლოკაცია Google Maps-ზე" src={embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>:<div className="map-empty"><MapPin size={36}/><h3>გვეწვიეთ საბაღე ცენტრში</h3><p>ზუსტი მისამართი დააზუსტეთ ტელეფონით.</p><a href={phoneHref(s.phone)}>{s.phone}</a></div>}
+ </div>{s.google_maps_url?<a className="button location-route" href={s.google_maps_url} target="_blank" rel="noopener noreferrer"><MapPin size={18}/>მარშრუტის გახსნა<DirectionIcon/></a>:<p className="muted">ზუსტი ლოკაცია მალე დაემატება.</p>}</div>;
+}
+/** Contact block (icon rows, social buttons, map). Home and /location show it with a section heading;
+ * /contact (variant "page") has its own H1 above it and adds the delivery row. */
+export function LocationSection({settings:s,title="ლოკაცია",headingLevel=2,variant='section'}:{settings:Settings;title?:string;headingLevel?:1|2;variant?:'section'|'page'}){
+ const page=variant==='page';
+ const grid=<div className="location-grid">
+   <div className="location-copy"><span className="location-kicker">გვეწვიეთ ან მოგვწერეთ</span><h2 className="location-brand">LBLOOM საბაღე ცენტრი</h2>
     <div className="location-info">
      <p className="contact-row"><span className="contact-icon"><MapPin/></span><span><small>მისამართი</small><strong>{s.address}</strong></span></p>
      <a className="contact-row" href={phoneHref(s.phone)}><span className="contact-icon"><Phone/></span><span><small>დაგვირეკეთ</small><strong>{s.phone}</strong></span></a>
-     <p className="contact-row"><span className="contact-icon"><Clock/></span><span><small>სამუშაო საათები</small><strong>{s.working_hours}</strong></span></p>
+     <p className="contact-row"><span className="contact-icon"><Clock/></span><span><small>სამუშაო საათები</small><strong>{page?'ყოველდღე ':''}{s.working_hours}</strong></span></p>
+     {page&&<p className="contact-row"><span className="contact-icon"><Truck/></span><span><small>მიტანა</small><strong>Yandex ტაქსით, ღირებულებას იხდის მყიდველი</strong></span></p>}
     </div>
     <SocialLinks settings={s}/><div className="location-messaging">
      {s.whatsapp_url&&<a className="social-whatsapp" href={s.whatsapp_url} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/><span>WhatsApp</span></a>}
      {s.messenger_url&&<a className="social-messenger" href={s.messenger_url} target="_blank" rel="noopener noreferrer"><MessengerIcon/><span>Messenger</span></a>}
     </div>
    </div>
-   <div className="location-map-panel"><div className="map">
-    {s.google_maps_embed_url?<iframe title="LBLOOM ლოკაცია Google Maps-ზე" src={s.google_maps_embed_url} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>:<div className="map-empty"><MapPin size={36}/><h3>გვეწვიეთ საბაღე ცენტრში</h3><p>ზუსტი მისამართი დააზუსტეთ ტელეფონით.</p><a href={phoneHref(s.phone)}>{s.phone}</a></div>}
-   </div>{s.google_maps_url?<a className="button location-route" href={s.google_maps_url} target="_blank" rel="noopener noreferrer"><MapPin size={18}/>მარშრუტის გახსნა<DirectionIcon/></a>:<p className="muted">ზუსტი ლოკაცია მალე დაემატება.</p>}</div>
-  </div>
- </div></section>;
+   <LocationMap settings={s}/>
+  </div>;
+ if(page)return <div className="location-section location-page">{grid}</div>;
+ return <section className="location-section" id="location"><div className="container"><SectionHeader title={title} level={headingLevel}/>{grid}</div></section>;
 }
 export function Gallery({item}:{item:Item}){return <ProductGallery item={item}/>;}
 function SizePicker({item,size,onChange}:{item:Item;size:string;onChange:(size:string)=>void}){return <fieldset className="product-sizes"><legend>აირჩიეთ ზომა</legend><div className="product-size-options">{itemVariants(item).map(v=><button key={v.size} type="button" aria-pressed={v.size===size} className={v.size===size?'is-active':''} onClick={()=>onChange(v.size)}><strong>{v.size}</strong><Price price={v.price} salePrice={v.sale_price}/></button>)}</div></fieldset>}

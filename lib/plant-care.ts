@@ -26,7 +26,7 @@ export const furnitureDetailFields=['material','length_cm','width_cm','height_cm
 
 type Options=readonly (readonly [string,string])[];
 export const label=(options:Options,value:unknown)=>options.find(([key])=>key===value)?.[1]??'';
-/** Ordered position (1–3) for the three-step level bars. */
+/** Ordered position (1-3) for the three-step level bars. */
 export const level=(options:Options,value:unknown)=>{const index=options.findIndex(([key])=>key===value);return index<0?0:index+1;};
 /** Hardiness reads the other way round: "hardy" is the strongest. */
 export const hardinessLevel=(value:unknown)=>({hardy:3,moderate:2,tender:1} as Record<string,number>)[String(value)]??0;
@@ -47,8 +47,8 @@ export function cleanCareValues(fields:readonly string[],draft:Record<string,unk
  for(const field of fields){
   const raw=draft[field];
   if(field==='show_care'){values[field]=raw!==false;continue;}
-  if(field in textLimits){const text=typeof raw==='string'?raw.trim():'';if(text.length>textLimits[field])return {error:fieldNames[field]+' — მაქსიმუმ '+textLimits[field]+' სიმბოლო.'};values[field]=text||null;continue;}
-  if(field in numberLimits){const text=raw===null||raw===undefined?'':String(raw).trim().replace(',','.');if(!text){values[field]=null;continue;}const value=Number(text);if(!Number.isFinite(value)||value<=0||value>numberLimits[field])return {error:fieldNames[field]+' — მიუთითეთ დადებითი რიცხვი (მაქს. '+numberLimits[field]+').'};values[field]=value;continue;}
+  if(field in textLimits){const text=typeof raw==='string'?raw.trim():'';if(text.length>textLimits[field])return {error:fieldNames[field]+': მაქსიმუმ '+textLimits[field]+' სიმბოლო.'};values[field]=text||null;continue;}
+  if(field in numberLimits){const text=raw===null||raw===undefined?'':String(raw).trim().replace(',','.');if(!text){values[field]=null;continue;}const value=Number(text);if(!Number.isFinite(value)||value<=0||value>numberLimits[field])return {error:fieldNames[field]+': მიუთითეთ დადებითი რიცხვი (მაქს. '+numberLimits[field]+').'};values[field]=value;continue;}
   if(field in enumFields){values[field]=enumFields[field].some(([key])=>key===raw)?raw:null;continue;}
   if(field in listFields){const list=Array.isArray(raw)?raw:[];const allowed=listFields[field].map(([key])=>key);values[field]=allowed.filter(key=>list.includes(key));continue;}
  }
@@ -60,11 +60,11 @@ export function cleanCareValues(fields:readonly string[],draft:Record<string,unk
 
 const number=(value:unknown)=>{const n=typeof value==='number'?value:Number(value);return value!==null&&value!==''&&value!==undefined&&Number.isFinite(n)?n:null;};
 const formatNumber=(value:number)=>Number.isInteger(value)?String(value):String(Math.round(value*100)/100);
-/** "10–15 მ", "1.5 მ" or "" when no height is filled in. */
+/** "10-15 მ", "1.5 მ" or "" when no height is filled in. */
 export function matureHeight(care:PlantCare){
  const min=number(care.mature_height_min),max=number(care.mature_height_max);if(min===null&&max===null)return '';
  const unit=label(heightUnitOptions,care.mature_height_unit??'m')||'მ';
- const range=min!==null&&max!==null&&min!==max?formatNumber(min)+'–'+formatNumber(max):formatNumber((min??max)!);
+ const range=min!==null&&max!==null&&min!==max?formatNumber(min)+'-'+formatNumber(max):formatNumber((min??max)!);
  return range+' '+unit;
 }
 /** "120 × 60 × 75 სმ" from whichever measurements are filled in. */

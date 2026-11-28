@@ -112,7 +112,7 @@ create policy "admin image update" on storage.objects for update to authenticate
 drop policy if exists "admin image delete" on storage.objects;
 create policy "admin image delete" on storage.objects for delete to authenticated using(bucket_id in ('product-images','video-thumbnails') and (select private.is_admin()));
 insert into public.categories(name,slug,sort_order) values('ტუია','tuia',0),('სმარაგდი','smaragdi',1),('კიპაროსი','kiparosi',2),('ზეთისხილი','zetiskhili',3),('ოლეანდრა','oleandra',4),('ევონიმუსი','evonimusi',5),('წყავი','tsyavi',6),('სხვა მცენარეები','other',7) on conflict(slug) do nothing;
-insert into public.site_settings(id,phone,address,working_hours,facebook_url,whatsapp_url,messenger_url) values(1,'574 240 286','მისამართის დასაზუსტებლად დაგვიკავშირდით','10:00–19:00','https://www.facebook.com/l.bloom.eliava','https://wa.me/995574240286','https://m.me/l.bloom.eliava') on conflict(id) do nothing;
+insert into public.site_settings(id,phone,address,working_hours,facebook_url,whatsapp_url,messenger_url) values(1,'574 240 286','მისამართის დასაზუსტებლად დაგვიკავშირდით','10:00-19:00','https://www.facebook.com/l.bloom.eliava','https://wa.me/995574240286','https://m.me/l.bloom.eliava') on conflict(id) do nothing;
 update public.site_settings set google_maps_url='https://maps.app.goo.gl/NByamwrbVk9PRbhB9',google_maps_embed_url='https://maps.google.com/maps?q=41.7285178,44.7826003&z=17&output=embed' where id=1 and google_maps_url='' and google_maps_embed_url='';
 create table if not exists public.garden_stories(
  id uuid primary key default gen_random_uuid(),

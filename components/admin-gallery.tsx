@@ -52,8 +52,8 @@ export default function AdminGallery({photos,onChange,disabled=false}:{photos:st
   <div className="admin-gallery admin-sortable-gallery" ref={root}>
    {photos.map((url,index)=><div className="admin-photo-preview admin-gallery-photo" data-gallery-photo key={url+index}>
     <img className="upload-preview" src={url} alt={`დამატებითი ფოტო ${index+1}`} draggable={false}/>
-    <button type="button" className="admin-photo-remove" disabled={disabled} aria-label={`ფოტო ${index+1} — ამოღება`} onClick={()=>onChange(photos.filter((_,i)=>i!==index))}><X size={18}/></button>
-    <button type="button" className="admin-gallery-grip" disabled={disabled||photos.length<2} aria-label={`ფოტო ${index+1} — რიგის შეცვლა`} aria-describedby="admin-gallery-keyboard" onPointerDown={e=>start(e,index)} onPointerMove={e=>{const current=drag.current;if(current&&e.pointerId===current.pointer){current.x=e.clientX;current.y=e.clientY;}}} onPointerUp={finish} onPointerCancel={()=>cleanup()} onLostPointerCapture={()=>cleanup()} onKeyDown={e=>keyboard(e,index)}><GripHorizontal size={18}/><span>{index+1}</span></button>
+    <button type="button" className="admin-photo-remove" disabled={disabled} aria-label={`ფოტო ${index+1}: ამოღება`} onClick={()=>onChange(photos.filter((_,i)=>i!==index))}><X size={18}/></button>
+    <button type="button" className="admin-gallery-grip" disabled={disabled||photos.length<2} aria-label={`ფოტო ${index+1}: რიგის შეცვლა`} aria-describedby="admin-gallery-keyboard" onPointerDown={e=>start(e,index)} onPointerMove={e=>{const current=drag.current;if(current&&e.pointerId===current.pointer){current.x=e.clientX;current.y=e.clientY;}}} onPointerUp={finish} onPointerCancel={()=>cleanup()} onLostPointerCapture={()=>cleanup()} onKeyDown={e=>keyboard(e,index)}><GripHorizontal size={18}/><span>{index+1}</span></button>
    </div>)}
   </div>
   <span id="admin-gallery-keyboard" className="sr-only">გამოიყენეთ ისრები ფოტოს გადასატანად, Home პირველ ადგილზე და End ბოლოში გადასატანად. Escape აუქმებს გადაადგილებას.</span>

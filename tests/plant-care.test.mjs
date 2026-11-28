@@ -17,7 +17,7 @@ test('out-of-range care values are refused with a Georgian message',()=>{
  assert.match(care.cleanCareValues(care.furnitureDetailFields,{weight_kg:'abc'}).error,/წონა/);
 });
 test('product page labels and levels',()=>{
- assert.equal(care.matureHeight({mature_height_min:10,mature_height_max:15,mature_height_unit:'m'}),'10–15 მ');
+ assert.equal(care.matureHeight({mature_height_min:10,mature_height_max:15,mature_height_unit:'m'}),'10-15 მ');
  assert.equal(care.matureHeight({mature_height_min:'1.5',mature_height_max:null,mature_height_unit:'m'}),'1.5 მ');
  assert.equal(care.matureHeight({}),'');
  assert.equal(care.furnitureSize({length_cm:120,width_cm:60,height_cm:null}),'120 × 60 სმ');

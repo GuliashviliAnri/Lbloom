@@ -7,7 +7,7 @@ const lightList=(care:PlantCare)=>lightOptions.filter(([key])=>care.light?.inclu
 const wateringLabel=(care:PlantCare)=>label(wateringOptions,care.watering);
 const hardinessLabel=(care:PlantCare)=>label(hardinessOptions,care.hardiness);
 
-/** Small chips under the product name: light, watering, hardiness — only the filled ones. */
+/** Small chips under the product name: light, watering, hardiness, only the filled ones. */
 export function PlantCareChips({care}:{care:PlantCare}){
  if(care.show_care===false)return null;
  const light=lightList(care).map(([,name])=>name).join(', ');

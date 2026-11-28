@@ -6,15 +6,13 @@ import {filterPlants,filterFurniture} from '@/lib/catalog-filter';
 import {plantFilterGroups,resolvePlantGroup} from '@/lib/plant-groups';
 import {furnitureFilterCategories,resolveFurnitureCategory} from '@/lib/furniture-categories';
 import {ProductCard,FurnitureCard} from './site';
-// "ხშირად ეძებენ" chips: each one fills the search field.
-const popularSearches={plants:['ნაძვი','თუია','ჩრდილის მცენარე','მარადმწვანე'],furniture:['სკამი','მაგიდა','საქანელა']};
 export default function CatalogList({items,categories=[],furniture=false}:{items:Item[];categories?:Category[];furniture?:boolean}) {
  // The page is prerendered without query strings, so the server HTML always holds the full list
  // and URL filters (?category=, ?q=) are applied after hydration.
  const [category,setCategory]=useState('all');
  const [search,setSearch]=useState('');
  const [urlRead,setUrlRead]=useState(false);
- const searchId=useId();const suggestionsId=useId();const summary=useRef<HTMLDivElement>(null);
+ const searchId=useId();const summary=useRef<HTMLDivElement>(null);
  useEffect(()=>{
   const query=new URLSearchParams(window.location.search);
   const initial=query.get('category');
@@ -55,7 +53,6 @@ export default function CatalogList({items,categories=[],furniture=false}:{items
      {search&&<button type="button" className="search-clear" onClick={()=>setSearch('')} aria-label="ძიების გასუფთავება"><X size={18}/></button>}
      <button type="submit" className="search-submit">ძიება</button>
     </div>
-    <div className="search-suggestions"><span id={suggestionsId}>ხშირად ეძებენ:</span><ul aria-labelledby={suggestionsId}>{popularSearches[furniture?'furniture':'plants'].map(term=><li key={term}><button type="button" aria-pressed={search.trim()===term} onClick={()=>setSearch(term)}>{term}</button></li>)}</ul></div>
    </form>
    <div className="catalog-summary" ref={summary} tabIndex={-1}><p aria-live="polite"><strong>{selected?.name??allLabel}</strong><span>{list.length} {furniture?'პროდუქტი':'მცენარე'}</span></p>{filtered&&<button type="button" onClick={reset}><X size={15}/>გასუფთავება</button>}</div>
    {list.length?<div className="product-grid catalog-products">{list.map((item,i)=>{const priority=i===0?'high':i<4?'eager':undefined;return furniture?<FurnitureCard key={item.id} item={item} priority={priority}/>:<ProductCard key={item.id} item={item} priority={priority}/>})}</div>:<div className="catalog-empty"><Search size={26} aria-hidden="true"/><h3>{search.trim()?(furniture?'ეზოს ავეჯი ვერ მოიძებნა':'მცენარე ვერ მოიძებნა'):'ამ არჩევანით პროდუქტები არ მოიძებნა'}</h3><p>{search.trim()?'სცადე სხვა სახელი ან შეცვალე ფილტრები.':'აირჩიე სხვა კატეგორია ან გაასუფთავე ფილტრები.'}</p><button type="button" className="button" onClick={reset}>ფილტრების გასუფთავება</button><div className="empty-suggestions"><span>ან დაათვალიერე სხვა კატეგორია</span><div>{groups.filter(group=>group.count>0&&group.slug!==category).slice(0,3).map(group=><button type="button" key={group.slug} onClick={()=>{setSearch('');setCategory(group.slug)}}>{group.name}<small>{group.count}</small></button>)}<a href={furniture?'/plants':'/furniture'}>{furniture?'მცენარეების ნახვა':'ეზოს ავეჯის ნახვა'}</a></div></div></div>}

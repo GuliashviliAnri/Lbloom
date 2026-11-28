@@ -31,7 +31,7 @@ test('stored plans are validated',()=>{
 test('WhatsApp text lists counts, positions and the total',()=>{
  const plan={size:'medium',cells:{'0,1':'plant:f','0,3':'plant:f','2,0':'plant:f','4,4':'furniture:b'}};
  const text=yard.planMessage(plan,entries,products);
- assert.match(text,/ნაძვი ×3 — 360 ₾: რიგი 1 \(სვ\. 2, 4\); რიგი 3 \(სვ\. 1\)/);
- assert.match(text,/სკამი ×1 — ფასი დასაზუსტებელია: რიგი 5 \(სვ\. 5\)/);
+ assert.match(text,/ნაძვი ×3, 360 ₾: რიგი 1 \(სვ\. 2, 4\); რიგი 3 \(სვ\. 1\)/);
+ assert.match(text,/სკამი ×1, ფასი დასაზუსტებელია: რიგი 5 \(სვ\. 5\)/);
  assert.match(text,/ცნობილი ფასების ჯამი: 360 ₾/);
 });

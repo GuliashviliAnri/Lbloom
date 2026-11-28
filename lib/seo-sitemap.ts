@@ -1,4 +1,5 @@
 import {siteUrl} from './seo';
+import {splitStories,pageCount,pageItems} from './story-list';
 import type {Item,Service,GardenStory} from './types';
 import type {MetadataRoute} from 'next';
 type Row={slug:string;updated_at?:string;created_at?:string};
@@ -13,5 +14,7 @@ export function sitemapEntries(data:{products:Item[];furniture:Item[];services:S
  const page=(path:string,time:number)=>{const lastModified=iso(time);return {url:siteUrl(path),...(lastModified?{lastModified}:{})};};
  const entries:MetadataRoute.Sitemap=[page('/',newest(all)),...lists.map(([path,rows])=>page(path,newest(rows))),page('/contact',0)];
  for(const [path,rows] of lists)for(const row of rows)if(row.slug)entries.push(page(path+'/'+encodeURIComponent(row.slug),changed(row)));
+ // Older stories pages (?page=2 …), so every article is reachable through a listing page.
+ const {rest}=splitStories(stories);for(let n=2;n<=pageCount(rest);n++)entries.push(page('/garden-stories?page='+n,newest(pageItems(rest,n))));
  return [...new Map(entries.map(entry=>[entry.url,entry])).values()];
 }

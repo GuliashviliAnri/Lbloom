@@ -38,12 +38,12 @@ export function AdminPlantCare({draft,onChange,disabled}:{draft:Draft;onChange:C
    <MultiSelect legend="ადგილი" options={lightOptions} value={draft.light} onChange={v=>onChange('light',v)} hint="შეიძლება რამდენიმე მონიშნო"/>
    <Segmented legend="მორწყვა" options={wateringOptions} value={draft.watering} onChange={v=>onChange('watering',v)}/>
    <TextField label="მორწყვის შენიშვნა" value={draft.watering_note} onChange={v=>onChange('watering_note',v)} max={300} placeholder="პირველ 2 წელს კვირაში ერთხელ, უხვად"/>
-   <fieldset className="admin-care-field"><legend>სიმაღლე ზრდასრულ ასაკში</legend><div className="admin-height-range"><NumberInput label="სიმაღლე — მინიმუმი" value={draft.mature_height_min} onChange={v=>onChange('mature_height_min',v)} max={10000}/><span aria-hidden="true">–</span><NumberInput label="სიმაღლე — მაქსიმუმი" value={draft.mature_height_max} onChange={v=>onChange('mature_height_max',v)} max={10000}/><div className="admin-segmented admin-unit">{heightUnitOptions.map(([key,name])=><button key={key} type="button" aria-label={'ერთეული: '+name} aria-pressed={(draft.mature_height_unit||'m')===key} onClick={()=>onChange('mature_height_unit',key)}>{name}</button>)}</div></div></fieldset>
+   <fieldset className="admin-care-field"><legend>სიმაღლე ზრდასრულ ასაკში</legend><div className="admin-height-range"><NumberInput label="სიმაღლე: მინიმუმი" value={draft.mature_height_min} onChange={v=>onChange('mature_height_min',v)} max={10000}/><span aria-hidden="true">-</span><NumberInput label="სიმაღლე: მაქსიმუმი" value={draft.mature_height_max} onChange={v=>onChange('mature_height_max',v)} max={10000}/><div className="admin-segmented admin-unit">{heightUnitOptions.map(([key,name])=><button key={key} type="button" aria-label={'ერთეული: '+name} aria-pressed={(draft.mature_height_unit||'m')===key} onClick={()=>onChange('mature_height_unit',key)}>{name}</button>)}</div></div></fieldset>
    <Segmented legend="ზრდის სისწრაფე" options={growthOptions} value={draft.growth_rate} onChange={v=>onChange('growth_rate',v)}/>
    <Segmented legend="ზამთარი" options={hardinessOptions} value={draft.hardiness} onChange={v=>onChange('hardiness',v)}/>
    <MultiSelect legend="დარგვის დრო" options={seasonOptions} value={draft.planting_seasons} onChange={v=>onChange('planting_seasons',v)}/>
    <TextField label="ნიადაგი" value={draft.soil} onChange={v=>onChange('soil',v)} max={200} placeholder="კარგად დრენირებული, ოდნავ მჟავე"/>
-   <div className="admin-care-wide"><TextField label="დარგვის რჩევა" value={draft.planting_tip} onChange={v=>onChange('planting_tip',v)} max={600} multiline hint="მოკლედ, 1–2 წინადადება"/></div>
+   <div className="admin-care-wide"><TextField label="დარგვის რჩევა" value={draft.planting_tip} onChange={v=>onChange('planting_tip',v)} max={600} multiline hint="მოკლედ, 1-2 წინადადება"/></div>
   </div>
   <p className="admin-field-hint">ცარიელი ველი საიტზე არ ჩანს.</p>
  </fieldset>;

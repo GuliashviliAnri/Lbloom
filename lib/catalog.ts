@@ -2,6 +2,8 @@ import {unstable_cache} from 'next/cache';
 import {createClient} from '@supabase/supabase-js';
 import {supabaseUrl,supabasePublishableKey} from './supabase-config';
 import * as seed from './data';
+import {rowWithoutDashes} from './no-dashes';
+import {unquoteTitle} from './story-list';
 import {CATALOG_REVALIDATE_SECONDS,scopeTags,type Scope} from './catalog-tags';
 import type {GardenStory,Item,Category,Service,Settings} from './types';
 type Catalog={categories:Category[];products:Item[];furniture:Item[];services:Service[];settings:Settings;garden_stories:GardenStory[];connected:boolean;setupRequired?:boolean};
@@ -48,5 +50,8 @@ async function loadCatalog(scope:Scope,slug?:string):Promise<Catalog>{
  if([c,p,f,s,t,n].some(x=>x.error&&['PGRST205','42P01'].includes(x.error.code)))return {...seed,connected:false,setupRequired:true};
  if([c,p,f,s,t,n].some(x=>x.error))throw new Error('კატალოგი დროებით მიუწვდომელია.');
  const cards=(rows:Item[]|null)=>slug?rows??[]:(rows??[]).map(row=>({...row,gallery_images:[]}));
- return {categories:c.data??[],products:cards(p.data),furniture:cards(f.data),services:s.data??[],settings:t.data?{...t.data,instagram_url:t.data.instagram_url||seed.settings.instagram_url}:seed.settings,garden_stories:(n.data??[]).map(row=>({...row,body:row.body??''})),connected:true};
+ // Text from the database is shown without long/en dashes (owner's rule), whatever was typed in the admin.
+ const clean=<T,>(rows:T[])=>rows.map(rowWithoutDashes);
+ const result={categories:c.data??[],products:cards(p.data),furniture:cards(f.data),services:s.data??[],settings:t.data?{...t.data,instagram_url:t.data.instagram_url||seed.settings.instagram_url}:seed.settings,garden_stories:(n.data??[]).map(row=>({...row,body:row.body??''})),connected:true};
+ return {...result,categories:clean(result.categories),products:clean(result.products),furniture:clean(result.furniture),services:clean(result.services),garden_stories:clean(result.garden_stories).map(story=>({...story,title:unquoteTitle(story.title)})),settings:rowWithoutDashes(result.settings)};
 }

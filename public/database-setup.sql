@@ -1,4 +1,4 @@
--- LBLOOM — ერთიანი განახლებული SQL, 2026-10-10.
+-- LBLOOM: ერთიანი განახლებული SQL, 2026-10-10.
 -- გაუშვით მთლიანად Supabase > SQL Editor-ში. ხელახლა გაშვება დასაშვებია.
 -- პროდუქტები, ფასები, ფოტოები, ამბები და არსებული ადმინის წვდომა შენარჩუნდება.
 -- გასუფთავება ეხება მხოლოდ ქვემოთ დასახელებულ მოძველებულ შეზღუდვებსა და ინდექსებს.
@@ -189,7 +189,7 @@ drop index if exists public.garden_stories_published_idx;
 
 -- საწყისი საკონტაქტო ინფორმაცია მხოლოდ ცარიელი ბაზისთვის.
 insert into public.site_settings(id,phone,address,working_hours,facebook_url,instagram_url,whatsapp_url,messenger_url,google_maps_url,google_maps_embed_url)
- values(1,'574 240 286','მისამართის დასაზუსტებლად დაგვიკავშირდით','10:00–19:00',
+ values(1,'574 240 286','მისამართის დასაზუსტებლად დაგვიკავშირდით','10:00-19:00',
  'https://www.facebook.com/l.bloom.eliava','https://www.instagram.com/lbloom.ge/',
  'https://wa.me/995574240286','https://m.me/l.bloom.eliava',
  'https://maps.app.goo.gl/NByamwrbVk9PRbhB9','https://maps.google.com/maps?q=41.7285178,44.7826003&z=17&output=embed')

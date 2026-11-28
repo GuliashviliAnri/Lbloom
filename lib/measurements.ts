@@ -1,10 +1,10 @@
 export function heightInCentimeters(value:string):string {
  const text=value.trim();
- const match=text.match(/^(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?\s*(მ|m|სმ|cm)?$/i);
+ const match=text.match(/^(\d+(?:[.,]\d+)?)(?:\s*[-\u2013\u2014]\s*(\d+(?:[.,]\d+)?))?\s*(მ|m|სმ|cm)?$/i);
  if(!match)return text;
  const factor=/^(მ|m)$/i.test(match[3]??'')?100:1;
  const number=(s:string)=>String(Math.round(Number(s.replace(',','.'))*factor*100)/100);
- return number(match[1])+(match[2]?'–'+number(match[2]):'')+' სმ';
+ return number(match[1])+(match[2]?'-'+number(match[2]):'')+' სმ';
 }
 export const dimensionLabels={length:'სიგრძე',width:'სიგანე',height:'სიმაღლე'};
 export type Dimensions={length:string;width:string;height:string;details:string};

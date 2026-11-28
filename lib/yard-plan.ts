@@ -60,7 +60,7 @@ export function planSummary(plan:YardPlan,entries:GardenEntry[],products:GardenP
  const unknown=lines.filter(line=>line.price===null).reduce((sum,line)=>sum+line.count,0);
  return {lines,total:Math.round(total*100)/100,unknown};
 }
-/** "რიგი 1 (სვ. 2, 4); რიგი 3 (სვ. 1)" — rows counted from the house side, 1-based. */
+/** "რიგი 1 (სვ. 2, 4); რიგი 3 (სვ. 1)": rows counted from the house side, 1-based. */
 export function positionText(positions:{row:number;col:number}[]){
  const rows=new Map<number,number[]>();
  for(const {row,col} of positions)rows.set(row,[...(rows.get(row)??[]),col+1]);
@@ -70,7 +70,7 @@ export function positionText(positions:{row:number;col:number}[]){
 export function planMessage(plan:YardPlan,entries:GardenEntry[],products:GardenProduct[]){
  const {lines,total,unknown}=planSummary(plan,entries,products);const size=yardSizes[plan.size];
  return ['გამარჯობა! ჩემი ეზოს ნახაზი ('+size.label+', '+size.cols+'×'+size.rows+' მ; რიგი 1 სახლის / შესასვლელის მხარესაა):',
-  ...lines.map(line=>line.name+' ×'+line.count+(line.price===null?' — ფასი დასაზუსტებელია':' — '+money(line.price*line.count))+': '+positionText(line.positions)),
+  ...lines.map(line=>line.name+' ×'+line.count+(line.price===null?', ფასი დასაზუსტებელია':', '+money(line.price*line.count))+': '+positionText(line.positions)),
   (unknown?'ცნობილი ფასების ჯამი':'ჯამი')+': '+money(total),
   'გთხოვთ დამიზუსტოთ, ასე სწორად ჩაჯდება თუ არა: მზე, ჩრდილი, მანძილი ხეებს შორის.'].join('\n');
 }

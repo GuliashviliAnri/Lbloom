@@ -17,7 +17,7 @@ async function planImage(plan:YardPlan,rows:Row[],lines:SummaryLine[],total:numb
  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('canvas');
  const font=getComputedStyle(document.body).fontFamily;
  ctx.fillStyle='#f3efe2';ctx.fillRect(0,0,canvas.width,canvas.height);
- ctx.fillStyle='#26392c';ctx.font='700 26px '+font;ctx.fillText('ჩემი ეზო — Lbloom',pad,48);
+ ctx.fillStyle='#26392c';ctx.font='700 26px '+font;ctx.fillText('ჩემი ეზო | Lbloom',pad,48);
  ctx.font='15px '+font;ctx.fillStyle='#606c61';ctx.fillText('↑ სახლი / შესასვლელი   ·   1 უჯრა ≈ 1 მ ('+cols+'×'+height+' მ)',pad,top-18);
  const images=new Map<string,HTMLImageElement|null>();
  await Promise.all(rows.map(row=>new Promise<void>(done=>{if(!row.image){images.set(row.key,null);done();return}const img=new Image();img.crossOrigin='anonymous';const timer=setTimeout(()=>{images.set(row.key,null);done()},6000);img.onload=()=>{clearTimeout(timer);images.set(row.key,img);done()};img.onerror=()=>{clearTimeout(timer);images.set(row.key,null);done()};img.src=new URL(row.image,location.href).href;})));
@@ -32,7 +32,7 @@ async function planImage(plan:YardPlan,rows:Row[],lines:SummaryLine[],total:numb
  }
  let y=top+height*cell+28;ctx.fillStyle='#606c61';ctx.font='15px '+font;ctx.fillText('ღობე ↓',pad,y);y+=40;
  ctx.fillStyle='#26392c';ctx.font='15px '+font;
- for(const line of lines){ctx.fillText(line.name+' ×'+line.count+' — '+(line.price===null?'ფასი დასაზუსტებელია':money(line.price*line.count))+'  ·  '+positionText(line.positions),pad,y);y+=legendLine;}
+ for(const line of lines){ctx.fillText(line.name+' ×'+line.count+', '+(line.price===null?'ფასი დასაზუსტებელია':money(line.price*line.count))+'  ·  '+positionText(line.positions),pad,y);y+=legendLine;}
  ctx.font='700 18px '+font;ctx.fillText('ჯამი: '+money(total),pad,y+6);
  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('png')),'image/png'));
 }
@@ -58,7 +58,7 @@ export default function YardPlanner({products,settings}:{products:GardenProduct[
  const {cols,rows:height}=yardSizes[plan.size];
  const byKey=new Map(rows.map(row=>[row.key,row]));
 
- function choose(key:string){setSelected(key);setEraser(false);setStatus(byKey.get(key)?.name+' — აირჩიე უჯრა ნახაზზე.');}
+ function choose(key:string){setSelected(key);setEraser(false);setStatus(byKey.get(key)?.name+': აირჩიე უჯრა ნახაზზე.');}
  function press(row:number,col:number){
   const cell=cellKey(row,col);const before=plan.cells[cell];
   if(!eraser&&!active&&!before){setStatus('ჯერ აირჩიე პროდუქტი მარცხნივ სიიდან.');return}
@@ -109,7 +109,7 @@ export default function YardPlanner({products,settings}:{products:GardenProduct[
    </div>
    <aside className="yard-summary" aria-labelledby={listId+'s'}>
     <h3 id={listId+'s'}>შეჯამება</h3>
-    {lines.length===0?<p className="yard-empty">ნახაზზე ჯერ არაფერი დევს.</p>:<ul>{lines.map(line=><li key={line.key}><span>{line.name} × {line.count}</span><b>{line.price===null?'—':money(line.price*line.count)}</b></li>)}</ul>}
+    {lines.length===0?<p className="yard-empty">ნახაზზე ჯერ არაფერი დევს.</p>:<ul>{lines.map(line=><li key={line.key}><span>{line.name} × {line.count}</span><b>{line.price===null?'შეთანხმებით':money(line.price*line.count)}</b></li>)}</ul>}
     <div className="yard-total"><span>{unknown?'ცნობილი ფასების ჯამი':'ჯამი'}</span><strong>{money(total)}</strong></div>
     <button type="button" className="yard-send" disabled={sending} onClick={()=>void send()}><Send size={18} aria-hidden/>{sending?'ნახაზი მზადდება…':'გაგზავნა WhatsApp-ზე'}</button>
     <p className="yard-note">ნახაზი სიასთან ერთად მოგვივა და გეტყვით, ასე სწორად ჩაჯდება თუ არა: მზე, ჩრდილი, მანძილი ხეებს შორის.</p>
