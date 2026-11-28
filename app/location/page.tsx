@@ -1,3 +1,3 @@
-import type {Metadata} from 'next';
-import {siteUrl} from '@/lib/seo';
-import {catalog} from '@/lib/catalog';import {Shell,LocationSection} from '@/components/site';export const revalidate=86400;export const metadata:Metadata={title:'ლოკაცია',alternates:{canonical:siteUrl('/contact')}};export default async function Page(){const d=await catalog('settings');return <Shell settings={d.settings}><LocationSection settings={d.settings}/></Shell>}
+import {pageMetadata,pageTitle} from '@/lib/seo';
+import {catalog} from '@/lib/catalog';import {Shell,LocationSection} from '@/components/site';export const revalidate=86400;// Same content as /contact, so search engines are pointed at /contact.
+export const metadata=pageMetadata(pageTitle('ლოკაცია და მარშრუტი'),'როგორ მოგვაგნოთ: Lbloom-ის საბაღე ცენტრი რაფიელ აგლაძის 16ა-ში, ელიავას ბაზრობაზე, თბილისი. ნახეთ რუკა, მარშრუტი და სამუშაო საათები — ყოველდღე 10:00–19:00.','/location',undefined,'/contact');export default async function Page(){const d=await catalog('settings');return <Shell settings={d.settings}><LocationSection settings={d.settings} title="ლოკაცია" headingLevel={1}/></Shell>}

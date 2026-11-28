@@ -1,9 +1,9 @@
 // Cache tags shared by the public catalog reads and the admin revalidation endpoint.
 export const CATALOG_REVALIDATE_SECONDS=86400;
-export const catalogTags=['plants','furniture','services','stories','videos','settings','advertisement'] as const;
+export const catalogTags=['plants','furniture','services','stories','settings'] as const;
 export type CatalogTag=typeof catalogTags[number];
-export type Scope='all'|'home'|'plants'|'furniture'|'services'|'stories'|'videos'|'settings';
-export type AdminTable='products'|'furniture'|'services'|'videos'|'garden_stories'|'site_settings'|'advertisements'|'categories';
+export type Scope='all'|'home'|'plants'|'furniture'|'services'|'stories'|'settings';
+export type AdminTable='products'|'furniture'|'services'|'garden_stories'|'site_settings'|'categories';
 
 const scopeSections:Record<Scope,readonly CatalogTag[]>={
  all:catalogTags,
@@ -12,17 +12,14 @@ const scopeSections:Record<Scope,readonly CatalogTag[]>={
  furniture:['furniture','settings'],
  services:['services','settings'],
  stories:['stories','settings'],
- videos:['videos','settings'],
  settings:['settings']
 };
 const tableSections:Record<AdminTable,readonly CatalogTag[]>={
  products:['plants'],
  furniture:['furniture'],
  services:['services'],
- videos:['videos'],
  garden_stories:['stories'],
  site_settings:['settings'],
- advertisements:['advertisement'],
  // Categories feed both catalog filters.
  categories:['plants','furniture']
 };

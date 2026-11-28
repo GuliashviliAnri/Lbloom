@@ -10,20 +10,21 @@ const read=path=>readFileSync(new URL(path,import.meta.url),'utf8');
 test('every catalog scope is tagged with the sections it renders, always including site settings',()=>{
  assert.deepEqual([...tags.scopeTags('plants')],['catalog:plants','catalog:settings']);
  assert.deepEqual([...tags.scopeTags('settings')],['catalog:settings']);
- for(const scope of ['home','all'])assert.equal(tags.scopeTags(scope).length,7);
+ for(const scope of ['home','all'])assert.equal(tags.scopeTags(scope).length,5);
 });
 
 test('admin tables expire the matching public sections, and categories expire both catalogs',()=>{
  assert.deepEqual([...tags.tableTags('garden_stories')],['catalog:stories']);
- assert.deepEqual([...tags.tableTags('advertisements')],['catalog:advertisement']);
  assert.deepEqual([...tags.tableTags('categories')],['catalog:plants','catalog:furniture']);
  assert.equal(tags.isAdminTable('admins'),false);
  assert.equal(tags.isAdminTable('toString'),false);
  assert.equal(tags.isAdminTable('products'),true);
+ assert.equal(tags.isAdminTable('videos'),false);
+ assert.equal(tags.isAdminTable('advertisements'),false);
 });
 
 test('public pages are cached with ISR while API routes stay dynamic',()=>{
- const cached=['app/page.tsx','app/my-garden/page.tsx','app/plants/page.tsx','app/plants/[slug]/page.tsx','app/furniture/page.tsx','app/furniture/[slug]/page.tsx','app/services/page.tsx','app/services/[slug]/page.tsx','app/garden-stories/page.tsx','app/garden-stories/[slug]/page.tsx','app/videos/page.tsx','app/contact/page.tsx','app/location/page.tsx','app/sitemap.ts'];
+ const cached=['app/page.tsx','app/my-garden/page.tsx','app/plants/page.tsx','app/plants/[slug]/page.tsx','app/furniture/page.tsx','app/furniture/[slug]/page.tsx','app/services/page.tsx','app/services/[slug]/page.tsx','app/garden-stories/page.tsx','app/garden-stories/[slug]/page.tsx','app/contact/page.tsx','app/location/page.tsx','app/sitemap.ts'];
  for(const file of cached){const source=read('../'+file);assert.doesNotMatch(source,/force-dynamic/,file);assert.match(source,/export const revalidate=86400;/,file);assert.doesNotMatch(source,/searchParams|cookies\(|headers\(/,file);}
  for(const file of ['app/plants/[slug]/page.tsx','app/furniture/[slug]/page.tsx','app/services/[slug]/page.tsx','app/garden-stories/[slug]/page.tsx'])assert.match(read('../'+file),/generateStaticParams/,file);
  for(const file of ['app/api/revalidate/route.ts','app/api/story-views/route.ts','app/api/garden-orders/route.ts'])assert.match(read('../'+file),/force-dynamic/,file);

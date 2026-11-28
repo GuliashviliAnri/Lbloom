@@ -1,1 +1,3 @@
-"use client";export default function Error({reset}:{reset:()=>void}){return <main className="container section"><h1>მონაცემები დროებით მიუწვდომელია</h1><p>სცადეთ ხელახლა ან დაგვიკავშირდით: 574 240 286.</p><button className="button" onClick={reset}>ხელახლა ცდა</button></main>}
+"use client";
+import ErrorContent from '@/components/error-content';
+export default function Error({reset}:{reset:()=>void}){return <><title>საიტი რამდენიმე წუთით ისვენებს | Lbloom</title><meta name="robots" content="noindex"/><ErrorContent reset={reset}/></>}

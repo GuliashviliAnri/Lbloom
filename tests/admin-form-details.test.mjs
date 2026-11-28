@@ -23,7 +23,3 @@ test('furniture form contains only three measurement fields in the requested ord
  assert.ok(html.indexOf('სიგრძე')<html.indexOf('სიგანე'));assert.ok(html.indexOf('სიგანე')<html.indexOf('სიმაღლე'));
  assert.ok(!html.includes('კომპლექტაცია'));assert.ok(!html.includes('სიღრმე'));
 });
-test('video duration is derived from metadata, including long clips and invalid metadata',()=>{
- const {formatVideoDuration}=compile('../lib/video-duration.ts');
- assert.equal(formatVideoDuration(38.4),'0:38');assert.equal(formatVideoDuration(119.8),'2:00');assert.equal(formatVideoDuration(3601),'60:01');assert.equal(formatVideoDuration(NaN),'');assert.equal(formatVideoDuration(Infinity),'');assert.equal(formatVideoDuration(-1),'');
-});

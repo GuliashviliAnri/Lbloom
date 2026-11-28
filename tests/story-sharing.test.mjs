@@ -7,7 +7,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import ts from 'typescript';
 const require=createRequire(import.meta.url);
 function compile(file,deps={}){const exports={};runInNewContext(ts.transpileModule(readFileSync(new URL(file,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,URL,process:{env:{}},require:n=>deps[n]??require(n)});return exports;}
-const api=compile('../lib/story-sharing.ts');
+const api=compile('../lib/story-sharing.ts',{'./seo-text':compile('../lib/seo-text.ts')});
 const story={id:'1',slug:'living-hedge',title:'ცოცხალი ღობე',excerpt:'მცენარეების შერჩევის რჩევები',body:'სტატიის ტექსტი',image_url:'/story-hedge.webp',is_published:true,sort_order:0,created_at:'2026-10-10T12:00:00Z'};
 test('Facebook receives the same public article URL as canonical and Open Graph',()=>{
  const metadata=api.storySharingMetadata(story);
@@ -17,6 +17,7 @@ test('Facebook receives the same public article URL as canonical and Open Graph'
  assert.equal(metadata.openGraph.url,metadata.alternates.canonical);
  assert.equal(metadata.openGraph.type,'article');
  assert.equal(metadata.openGraph.title,story.title);
+ assert.equal(metadata.title.absolute,story.title+' | Lbloom');
  assert.equal(metadata.openGraph.description,story.excerpt);
  assert.equal(metadata.openGraph.images[0].url,'https://lbloom.ge/story-hedge.webp');
  assert.equal(metadata.openGraph.images[0].alt,story.title);
@@ -29,8 +30,9 @@ test('uploaded cover URL is retained, with alternate public deployment origin su
 });
 test('empty introduction falls back to body and unsafe image URLs are excluded',()=>{
  const metadata=api.storySharingMetadata({...story,excerpt:'',image_url:'javascript:alert(1)'});
- assert.equal(metadata.description,story.body);
- assert.equal(metadata.openGraph.images.length,0);
+ assert.ok(metadata.description.startsWith(story.body));
+ assert.equal(metadata.openGraph.images.length,1);
+ assert.equal(metadata.openGraph.images[0].url,'https://lbloom.ge/og/lbloom-default.jpg');
  assert.equal(api.storyUrl('a?b&c','javascript:alert(1)'),'https://lbloom.ge/garden-stories/a%3Fb%26c');
 });
 test('share button is available in server HTML without the Facebook SDK',()=>{

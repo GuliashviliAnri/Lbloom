@@ -24,14 +24,15 @@ test('four or fewer products need no page controls',()=>{
  assert.equal(children(Pager({items:[{id:'1'}],furniture:true})).filter(n=>n?.type==='button').length,0);
 });
 test('catalog includes every product and applies manual order before newest-first ties',async()=>{
- const calls=[];const data={products:Array.from({length:9},(_,i)=>({id:String(i),is_featured:false})),furniture:[],services:[],videos:[],garden_stories:[],site_settings:{id:1},advertisements:null};
+ const calls=[];const data={products:Array.from({length:9},(_,i)=>({id:String(i),is_featured:false})),furniture:[],services:[],garden_stories:[],site_settings:{id:1}};
  const db={from(table){const query={then(resolve){return Promise.resolve({data:data[table],error:null}).then(resolve)}};for(const method of ['select','order','eq','limit','returns','single','maybeSingle'])query[method]=(...args)=>{calls.push([table,method,...args]);return query};return query}};
- const api=compile('../lib/catalog.ts',{'@supabase/supabase-js':{createClient:()=>db},'./supabase-config':{supabaseUrl:'https://example.com',supabasePublishableKey:'public'},'./data':{settings:{}},'./advertisement':{advertisementFromResult:()=>null},'next/cache':{unstable_cache:fn=>fn},'./catalog-tags':compile('../lib/catalog-tags.ts',{})});
+ const api=compile('../lib/catalog.ts',{'@supabase/supabase-js':{createClient:()=>db},'./supabase-config':{supabaseUrl:'https://example.com',supabasePublishableKey:'public'},'./data':{settings:{}},'next/cache':{unstable_cache:fn=>fn},'./catalog-tags':compile('../lib/catalog-tags.ts',{})});
  const result=await api.catalog('home');assert.equal(result.products.length,9);
  assert.equal(calls.some(c=>c[0]==='products'&&c[1]==='eq'&&c[2]==='is_featured'),false);
  assert.equal(calls.some(c=>c[0]==='products'&&c[1]==='limit'),false);
- for(const table of ['products','furniture','services','videos','garden_stories']){const order=calls.filter(c=>c[0]===table&&c[1]==='order');assert.equal(order[0][2],'sort_order');assert.equal(order[0][3].ascending,true);assert.equal(order[1][2],'created_at');assert.equal(order[1][3].ascending,false);}
+ for(const table of ['products','furniture','services','garden_stories']){const order=calls.filter(c=>c[0]===table&&c[1]==='order');assert.equal(order[0][2],'sort_order');assert.equal(order[0][3].ascending,true);assert.equal(order[1][2],'created_at');assert.equal(order[1][3].ascending,false);}
  assert.ok(calls.some(c=>c[0]==='garden_stories'&&c[1]==='limit'&&c[2]===4));
+ assert.equal(calls.some(c=>['videos','advertisements'].includes(c[0])),false);
 });
 test('home stories have two latest side cards and only four carousel slides',()=>{
  let index=3;const StoryCard=()=>null;

@@ -11,6 +11,13 @@ export default function ProductGallery({item}:{item:Item}){
  const dialog=useRef<HTMLDialogElement>(null);const trigger=useRef<HTMLButtonElement>(null);const touch=useRef<number|null>(null);const titleId=useId();
  const pointerOpen=useRef(false);
  const active=images[index]??images[0];
+ // The main photo can take a while on mobile (uploads are full size), so the box shows a soft
+ // loading placeholder until the image paints, and a short message if the file can't be loaded.
+ const [status,setStatus]=useState<'loading'|'loaded'|'error'>('loading');
+ const mainImage=useRef<HTMLImageElement>(null);
+ // "Loaded" only once the photo is decoded and ready to paint, so the placeholder never leaves an empty box.
+ function shown(image:HTMLImageElement|null){if(!image)return;if(image.complete&&image.naturalWidth===0){setStatus('error');return}image.decode().then(()=>setStatus('loaded'),()=>setStatus(image.naturalWidth>0?'loaded':'error'));}
+ useEffect(()=>{setStatus('loading');const image=mainImage.current;if(image?.complete)shown(image)},[active]);
  useEffect(()=>{
   if(!open)return;const modal=dialog.current;if(!modal)return;
   const overflow=document.body.style.overflow;document.body.style.overflow='hidden';modal.showModal();
@@ -19,8 +26,8 @@ export default function ProductGallery({item}:{item:Item}){
  function step(delta:number){setIndex(i=>(i+delta+images.length)%images.length)}
  if(!images.length)return <div className="detail-image detail-image-empty">ფოტო მალე დაემატება</div>;
  return <div className="product-gallery">
-  <button type="button" className="detail-image detail-image-trigger" ref={trigger} onPointerDown={()=>{pointerOpen.current=true}} onKeyDown={()=>{pointerOpen.current=false}} onClick={()=>setOpen(true)} aria-label={item.name+' — ფოტოს გადიდება'}>
-   <ResponsiveImage key={active} src={active} alt={item.name} sizes="(max-width:767px) 100vw, 50vw" fetchPriority="high"/><span className="image-expand"><Expand size={17}/>გადიდება</span>
+  <button type="button" className={"detail-image detail-image-trigger is-"+status} aria-busy={status==='loading'} ref={trigger} onPointerDown={()=>{pointerOpen.current=true}} onKeyDown={()=>{pointerOpen.current=false}} onClick={()=>setOpen(true)} aria-label={item.name+' — ფოტოს გადიდება'}>
+   <ResponsiveImage key={active} ref={mainImage} src={active} alt={item.name} sizes="(max-width:767px) 100vw, 50vw" width={1000} height={1000} fetchPriority="high" decoding="sync" onLoad={e=>shown(e.currentTarget)} onError={()=>setStatus('error')}/>{status==='error'&&<span className="detail-image-error" role="status">ფოტო დროებით ვერ ჩაიტვირთა</span>}<span className="image-expand"><Expand size={17}/>გადიდება</span>
   </button>
   {isIllustrativeImage(active)&&<p className="photo-note">ფოტო საილუსტრაციოა.</p>}
   {images.length>1&&<div className="gallery" aria-label="პროდუქტის ფოტოები">{images.map((image,i)=><button type="button" key={image} onClick={()=>setIndex(i)} aria-label={'ფოტო '+(i+1)} aria-pressed={index===i}><ResponsiveImage src={image} alt="" sizes="80px" loading="lazy"/></button>)}</div>}

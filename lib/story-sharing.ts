@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import type {GardenStory} from './types';
+import {fitDescription} from './seo-text';
 export const publicSiteOrigin=process.env.NEXT_PUBLIC_SITE_URL||'https://lbloom.ge';
 function origin(value:string){
  try{const url=new URL(value);if(['https:','http:'].includes(url.protocol))return url.origin}catch{}
@@ -17,12 +18,12 @@ export function storySharingMetadata(story:GardenStory,siteOrigin=publicSiteOrig
  const description=story.excerpt.trim()||story.body.replace(/\s+/g,' ').trim().slice(0,200);
  let image:string|undefined;
  if(story.image_url.trim())try{const parsed=new URL(story.image_url,base);if(['https:','http:'].includes(parsed.protocol))image=parsed.href}catch{}
- const images=image?[{url:image,alt:story.title}]:[];
+ const images=image?[{url:image,alt:story.title}]:[{url:new URL('/og/lbloom-default.jpg',base).href,width:1200,height:630,alt:story.title}];
  const date=(value?:string)=>value&&Number.isFinite(Date.parse(value))?new Date(value).toISOString():undefined;
  return {
-  title:story.title,description,
+  title:{absolute:story.title+' | Lbloom'},description:fitDescription(description),
   alternates:{canonical:url},
-  openGraph:{type:'article',url,title:story.title,description,siteName:'LBLOOM საბაღე ცენტრი',locale:'ka_GE',images,publishedTime:date(story.created_at),modifiedTime:date(story.updated_at)},
+  openGraph:{type:'article',url,title:story.title,description,siteName:'Lbloom საბაღე ცენტრი',locale:'ka_GE',images,publishedTime:date(story.created_at),modifiedTime:date(story.updated_at)},
   twitter:{card:'summary_large_image',title:story.title,description,images}
  };
 }

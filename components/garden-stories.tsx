@@ -25,7 +25,6 @@ export default function GardenStories({stories,overview=false}:{stories:GardenSt
  },[count,paused,hovered,focused,index]);
  function move(step:number){setIndex(index+step)}
  if(!count)return <div className="empty">საბაღე ამბები მალე დაემატება.</div>;
- const sideStories=stories.slice(0,2);
  return <><div className={overview?"story-grid story-home-overview":"story-list-feature"}>
   <div className="story-carousel" role="region" aria-roledescription="კარუსელი" aria-label="საბაღე ამბები"
    onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)}
@@ -35,8 +34,8 @@ export default function GardenStories({stories,overview=false}:{stories:GardenSt
    onTouchCancel={()=>{touch.current=null}}
    onTouchEnd={e=>{const start=touch.current;touch.current=null;if(!start||count<2)return;const point=e.changedTouches[0];const dx=point.clientX-start.x,dy=point.clientY-start.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1)}}>
    <div className={"story-slides "+motion} aria-live={paused?'polite':'off'}>
-    {slides.map((story,i)=><a key={story.id} href={'/garden-stories/'+story.slug} className={"story-card story-featured story-slide"+(i===active?" is-active"+(motion?" catalog-slide-in":""):previousPage!==null&&i===((previousPage%count)+count)%count?" catalog-slide-out":"")} aria-hidden={i!==active} inert={i!==active} tabIndex={i===active?0:-1} aria-label={story.title}>
-     <ResponsiveImage src={story.image_url} alt={story.title} sizes="(max-width:767px) 100vw, 50vw" loading="eager" fetchPriority={story.id===slides[active].id?'high':'low'}/>
+    {slides.map((story,i)=><a key={story.id} href={'/garden-stories/'+story.slug} className={"story-card story-featured story-slide"+(i===active?" is-active"+(motion?" catalog-slide-in":""):previousPage!==null&&i===((previousPage%count)+count)%count?" catalog-slide-out":"")} aria-hidden={i!==active} inert={i!==active} tabIndex={i===active?0:-1}>
+     <ResponsiveImage src={story.image_url} alt={story.title} sizes="(max-width:767px) 100vw, 50vw" loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'low'} width={1200} height={800}/>
      <div className="story-caption"><div className="story-caption-copy"><StoryDate value={story.created_at}/><h3>{story.title}</h3><p>{story.excerpt}</p></div><span className="text-link">წაიკითხე</span></div>
     </a>)}
    </div>
@@ -45,6 +44,5 @@ export default function GardenStories({stories,overview=false}:{stories:GardenSt
     <button type="button" className="carousel-arrow next" aria-label="შემდეგი ამბავი" onClick={()=>move(1)}><DirectionIcon size={23}/></button>
    </>}
   </div>
-  {overview&&sideStories.map(story=><GardenStoryCard key={story.id} story={story}/>)}
  </div>{!overview&&stories.length>0&&<div className="story-grid story-more-grid">{stories.map(story=><GardenStoryCard key={story.id} story={story}/>)}</div>}</>;
 }

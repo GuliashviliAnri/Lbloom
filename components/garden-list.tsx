@@ -1,18 +1,15 @@
 'use client';
-import {useCallback,useEffect,useMemo,useState,useSyncExternalStore} from 'react';
+import {useCallback,useEffect,useState} from 'react';
 import {Check,Clipboard,Flower2,Leaf,Minus,Plus,Search,ShoppingBag,Sprout,Trash2,Armchair,ArrowUpRight,CheckCheck} from 'lucide-react';
 import type {Item,Settings} from '@/lib/types';
-import {gardenKey,gardenStorageKey,parseGardenList,gardenPrice,gardenTotal,gardenMessage,type GardenEntry,type GardenProduct,type GardenKind} from '@/lib/garden-list';
+import {gardenKey,parseGardenList,gardenPrice,gardenTotal,gardenMessage,type GardenEntry,type GardenProduct,type GardenKind} from '@/lib/garden-list';
 import GardenRequestForm from './garden-request';
+import YardPlanner from './yard-planner';
+import {useGarden,snapshot,save} from './garden-store';
+export {useGarden};
 import ResponsiveImage from './responsive-image';
 import Price from './price';
 import {itemVariants} from '@/lib/variants';
-const changed='lbloom:garden-changed';
-let memory:string|null=null;
-function snapshot(){if(memory!==null)return memory;try{return localStorage.getItem(gardenStorageKey)||'[]'}catch{return '[]'}}
-function subscribe(callback:()=>void){const storage=(event:StorageEvent)=>{if(event.key===gardenStorageKey||event.key===null){memory=null;callback()}};window.addEventListener('storage',storage);window.addEventListener(changed,callback);return()=>{window.removeEventListener('storage',storage);window.removeEventListener(changed,callback)}}
-function save(entries:GardenEntry[]){const raw=JSON.stringify(entries);try{localStorage.setItem(gardenStorageKey,raw);memory=null}catch{memory=raw}window.dispatchEvent(new Event(changed))}
-function useGarden(){const raw=useSyncExternalStore(subscribe,snapshot,()=> '[]');return useMemo(()=>parseGardenList(raw),[raw])}
 function add(item:Item,kind:GardenKind,size?:string){const list=parseGardenList(snapshot());const entry=size?{id:item.id,kind,quantity:1,size}:{id:item.id,kind,quantity:1};if(!list.some(e=>gardenKey(e)===gardenKey(entry))&&list.length<100)save([...list,entry])}
 const money=(n:number)=>n.toLocaleString('ka-GE',{maximumFractionDigits:2})+' ₾';
 export function GardenListLink(){const list=useGarden();return <a href="/my-garden" className="garden-header-link" aria-label={'ჩემი ეზოს სია — '+list.length+' პროდუქტი'}><ShoppingBag size={19}/><span>ჩემი ეზო</span><b>{list.length}</b></a>}
@@ -34,7 +31,7 @@ export default function GardenList({products,settings}:{products:GardenProduct[]
  return <section className="container garden-page">
   <nav className="breadcrumbs" aria-label="გვერდის მდებარეობა"><a href="/">მთავარი</a><span>/</span><span>ჩემი ეზოს სია</span></nav>
   <div className="garden-page-heading"><div><span className="garden-kicker"><Leaf size={15}/>პატარა იდეიდან ლამაზ ეზომდე</span><h1>ჩემი ეზოს სია<span>.</span></h1><p>შეაგროვე რაც მოგწონს. ჩვენ ერთად დავაზუსტებთ დანარჩენს.</p></div><div className="garden-heading-mark" aria-hidden="true"><Sprout size={64} strokeWidth={1}/></div></div>
-  <div className="garden-steps"><span><b>01</b>აირჩიე პროდუქტები</span><span><b>02</b>მიუთითე რაოდენობა</span><span><b>03</b>გამოგვიგზავნე სია</span></div>
+  <YardPlanner products={products} settings={settings}/>
   <div className="garden-workspace"><div className="garden-main-column">
    <div className="garden-section-title"><h2>ჩემი არჩევანი <span>{entries.length}</span></h2>{entries.length>0&&<button className="garden-clear" type="button" onClick={()=>setClearOpen(v=>!v)}><Trash2 size={14}/>სიის გასუფთავება</button>}</div>
    {clearOpen&&<div className="garden-clear-confirm"><span>ყველა პროდუქტი ამოიშლება სიიდან.</span><button type="button" onClick={()=>{save([]);setClearOpen(false);setStatus('სია გასუფთავდა.')}}>გასუფთავება</button><button type="button" onClick={()=>setClearOpen(false)}>დატოვება</button></div>}
