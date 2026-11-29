@@ -1764,11 +1764,12 @@ html {scroll-padding-top:96px;}
 .site-footer-about p {margin:16px 0 18px;max-width:30ch;line-height:1.7;color:#c7d4bf;}
 .site-footer h3 {margin:0 0 14px;font-size:16px;color:#fff;}
 .site-footer ul {margin:0;padding:0;list-style:none;}
-.site-footer-columns nav li a,.site-footer-columns > div > ul li {display:flex;align-items:center;min-height:36px;color:#c7d4bf;text-decoration:none;}
+.site-footer-columns nav li a,.site-footer-contact li {display:flex;align-items:center;min-height:36px;color:#c7d4bf;text-decoration:none;}
 .site-footer-columns nav li a {min-height:44px;}
 .site-footer-columns a:hover {color:#fff;text-decoration:underline;text-underline-offset:4px;}
 .social-icon-links {display:flex;flex-wrap:wrap;gap:12px;}
-.social-icon-links a {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;transition:transform 150ms ease;}
+.social-icon-links li {display:block;}
+.social-icon-links a {display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;line-height:0;border-radius:50%;background:#fff;transition:transform 150ms ease;}
 .social-icon-links a:hover {transform:scale(1.05);}
 .site-footer-bottom {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:18px 0 22px;border-top:1px solid #ffffff1f;font-size:14px;color:#aebda6;}
 .site-footer-bottom-links {display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px;}
@@ -1786,7 +1787,7 @@ html {scroll-padding-top:96px;}
 .social-instagram > svg {color:#E4405F;}
 .location-copy .social-whatsapp svg,.site-menu-actions .button svg:not(.lucide) {color:#25D366;}
 .location-copy .social-messenger svg {color:#0084FF;}
-.site-footer-columns > div > ul li a {display:inline-flex;align-items:center;min-height:44px;}
+.site-footer-contact li a {display:inline-flex;align-items:center;min-height:44px;}
 /* "შეჯამება": every product in the list with quantity, price and a remove button. */
 .yard-summary li {display:grid;grid-template-columns:minmax(0,1fr) auto auto 44px;align-items:center;gap:8px;}
 .yard-summary-name {display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;}
@@ -1802,3 +1803,4 @@ html {scroll-padding-top:96px;}
 .product-image,.story-card-v2-photo,.story-featured-photo,.service-row-photo,.garden-picker-image,.detail-image,.home-hero-photo,.story-detail-photo {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393ab84' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:44px;}
 .hero-slides-frame {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9d7bd' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center 40%;background-size:56px;}
 .product-image,.story-card-v2-photo,.garden-picker-image,.service-row-photo,.story-featured-photo,.home-hero-photo {background-color:var(--accent);}
+.social-icon-links a svg {display:block;flex:0 0 auto;}

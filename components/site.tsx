@@ -67,7 +67,7 @@ export function Footer({settings:s}:{settings:Settings}){
    <div className="site-footer-about"><a href="/" className="brand"><img src="/logo-mark.webp" alt="" width={44} height={44}/><span><b>LBLOOM</b><small>საბაღე ცენტრი</small></span></a><p>მცენარეები და ეზოს ავეჯი ელიავას ბაზრობაზე, თბილისში.</p><SocialIconLinks settings={s}/></div>
    <nav aria-labelledby="footer-nav-title"><h3 id="footer-nav-title">ნავიგაცია</h3><ul>{nav.map(([name,href])=><li key={href}><a href={href}>{name}</a></li>)}</ul></nav>
    <nav aria-labelledby="footer-cat-title"><h3 id="footer-cat-title">კატეგორიები</h3><ul>{footerCategories.map(([name,href])=><li key={href}><a href={href}>{name}</a></li>)}</ul></nav>
-   <div><h3>კონტაქტი</h3><ul><li>{georgianAddress(s.address)}</li><li><a href={phoneHref(s.phone)}>{s.phone}</a></li><li>ყოველდღე {s.working_hours}</li><li>მიტანა Yandex ტაქსით</li></ul></div>
+   <div className="site-footer-contact"><h3>კონტაქტი</h3><ul><li>{georgianAddress(s.address)}</li><li><a href={phoneHref(s.phone)}>{s.phone}</a></li><li>ყოველდღე {s.working_hours}</li><li>მიტანა Yandex ტაქსით</li></ul></div>
   </div>
   <div className="site-footer-bottom"><span>© {new Date().getFullYear()} Lbloom საბაღე ცენტრი</span><span className="site-footer-bottom-links"><a href="/privacy">კონფიდენციალურობა</a><a href="#top">ზემოთ ↑</a><TopGeCounter/></span></div>
  </div></footer>;
