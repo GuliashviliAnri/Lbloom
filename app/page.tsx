@@ -3,7 +3,6 @@ import {businessData,websiteData} from '@/lib/seo';
 import {pageMetadata} from '@/lib/seo';
 import {GardenListBanner} from '@/components/garden-list';
 import HomeProducts from '@/components/home-products';
-import HomeStories from '@/components/home-stories';
 import HomeHero from '@/components/home-hero';
 import {catalog} from '@/lib/catalog';
 import {Shell,SectionHeader,ServiceCard,LocationSection} from '@/components/site';
@@ -16,8 +15,7 @@ export default async function Home(){
  const furniture=d.furniture;
  return <Shell settings={d.settings}>
   {d.connected&&<StructuredData data={[businessData(d.settings),websiteData()]}/>}
-  <HomeHero settings={d.settings}/>
-  <section className="container section home-section garden-stories-section"><SectionHeader title="საბაღე ამბები" link="/garden-stories" label="ყველა ამბავი"/><HomeStories stories={d.garden_stories}/></section>
+  <HomeHero settings={d.settings} stories={d.garden_stories}/>
   <section className="container section home-section"><SectionHeader title="მცენარეები" link="/plants" label="ყველა მცენარე"/>{plants.length?<HomeProducts items={plants}/>:<div className="empty">მცენარეები მალე დაემატება.</div>}</section>
   <div className="container"><GardenListBanner/></div>
   <section className="container section home-section"><SectionHeader title="ეზოს ავეჯი" link="/furniture" label="ყველა ეზოს ავეჯი"/>{furniture.length?<HomeProducts items={furniture} furniture/>:<div className="empty">ეზოს ავეჯის მიმდინარე არჩევანი დააზუსტეთ ჩვენთან: {d.settings.phone}.</div>}</section>

@@ -1,11 +1,12 @@
 'use client';
 /* eslint-disable @next/next/no-img-element -- Product photos come from Supabase storage. */
 import {useEffect,useId,useMemo,useRef,useState} from 'react';
-import {Eraser,Leaf,Send,Trash2} from 'lucide-react';
+import {Eraser,Leaf,Send,Trash2,X} from 'lucide-react';
 import type {Settings} from '@/lib/types';
-import {gardenKey,gardenPrice,gardenWhatsApp,type GardenProduct} from '@/lib/garden-list';
-import {yardSizes,emptyPlan,readPlan,writePlan,cellKey,placedCounts,toggleCell,planSummary,planMessage,positionText,type YardPlan,type YardSize,type SummaryLine} from '@/lib/yard-plan';
-import {useGarden} from './garden-store';
+import {gardenKey,gardenPrice,type GardenProduct} from '@/lib/garden-list';
+import {yardSizes,emptyPlan,readPlan,writePlan,cellKey,placedCounts,toggleCell,planSummary,orderMessage,orderWhatsAppUrl,positionText,type YardPlan,type YardSize,type SummaryLine} from '@/lib/yard-plan';
+import {useGarden,save,snapshot} from './garden-store';
+import {parseGardenList} from '@/lib/garden-list';
 
 const money=(n:number)=>n.toLocaleString('ka-GE',{maximumFractionDigits:2})+' ₾';
 type Row={key:string;name:string;image:string;price:number|null};
@@ -32,7 +33,7 @@ async function planImage(plan:YardPlan,rows:Row[],lines:SummaryLine[],total:numb
  }
  let y=top+height*cell+28;ctx.fillStyle='#606c61';ctx.font='15px '+font;ctx.fillText('ღობე ↓',pad,y);y+=40;
  ctx.fillStyle='#26392c';ctx.font='15px '+font;
- for(const line of lines){ctx.fillText(line.name+' ×'+line.count+', '+(line.price===null?'ფასი დასაზუსტებელია':money(line.price*line.count))+'  ·  '+positionText(line.positions),pad,y);y+=legendLine;}
+ for(const line of lines.filter(l=>l.positions.length)){ctx.fillText(line.name+(line.size?' '+line.size:'')+' ×'+line.count+', '+(line.price===null?'ფასი დასაზუსტებელია':money(line.price*line.count))+'  ·  '+positionText(line.positions),pad,y);y+=legendLine;}
  ctx.font='700 18px '+font;ctx.fillText('ჯამი: '+money(total),pad,y+6);
  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('png')),'image/png'));
 }
@@ -74,9 +75,11 @@ export default function YardPlanner({products,settings}:{products:GardenProduct[
   const key=cellKey(next[0],next[1]);setFocus(key);grid.current?.querySelector<HTMLButtonElement>('[data-cell="'+key+'"]')?.focus();
  }
  function resize(size:YardSize){update({...plan,size});const [row,col]=focus.split(',').map(Number);if(row>=yardSizes[size].rows||col>=yardSizes[size].cols)setFocus(cellKey(0,0));setStatus('ეზოს ზომა: '+yardSizes[size].label+' ('+yardSizes[size].cols+'×'+yardSizes[size].rows+' მ).');}
+ /** Removes a product from the list; its cells on the plan are ignored from then on. */
+ function remove(key:string){save(parseGardenList(snapshot()).filter(e=>gardenKey(e)!==key));setStatus('პროდუქტი სიიდან ამოიშალა.');}
  async function send(){
-  if(!lines.length){setStatus('ჯერ დასვი პროდუქტები ნახაზზე.');return}
-  const text=planMessage(plan,entries,products);
+  if(!lines.length)return;
+  const text=orderMessage(plan,entries,products);
   // Phones that can share files get the plan as a picture too; everyone else sends the text.
   const phone=typeof window!=='undefined'&&window.matchMedia('(pointer:coarse)').matches;
   if(phone&&typeof navigator.canShare==='function'){
@@ -85,8 +88,7 @@ export default function YardPlanner({products,settings}:{products:GardenProduct[
    catch(error){if(error instanceof DOMException&&error.name==='AbortError')return;}
    finally{setSending(false)}
   }
-  const url=gardenWhatsApp(settings.whatsapp_url,text);
-  if(url)window.open(url,'_blank','noopener,noreferrer');else setStatus('WhatsApp-ის ბმული ვერ მოიძებნა. დაგვირეკე: '+settings.phone);
+  window.open(orderWhatsAppUrl(text),'_blank','noopener,noreferrer');
  }
 
  return <section className="yard-planner" aria-labelledby="yard-title">
@@ -109,12 +111,10 @@ export default function YardPlanner({products,settings}:{products:GardenProduct[
    </div>
    <aside className="yard-summary" aria-labelledby={listId+'s'}>
     <h3 id={listId+'s'}>შეჯამება</h3>
-    {lines.length===0?<p className="yard-empty">ნახაზზე ჯერ არაფერი დევს.</p>:<ul>{lines.map(line=><li key={line.key}><span>{line.name} × {line.count}</span><b>{line.price===null?'შეთანხმებით':money(line.price*line.count)}</b></li>)}</ul>}
+    {lines.length===0?<p className="yard-empty">სია ცარიელია. ქვემოთ დაამატე მცენარეები ან ავეჯი.</p>:<ul>{lines.map(line=><li key={line.key}><span className="yard-summary-name">{line.name}{line.size&&<small>{line.size}</small>}</span><span className="yard-summary-count">× {line.count}</span><b>{line.price===null?'შეთანხმებით':money(line.price*line.count)}</b><button type="button" className="yard-summary-remove" aria-label={'სიიდან ამოღება: '+line.name+(line.size?' '+line.size:'')} onClick={()=>remove(line.key)}><X size={16}/></button></li>)}</ul>}
     <div className="yard-total"><span>{unknown?'ცნობილი ფასების ჯამი':'ჯამი'}</span><strong>{money(total)}</strong></div>
-    <button type="button" className="yard-send" disabled={sending} onClick={()=>void send()}><Send size={18} aria-hidden/>{sending?'ნახაზი მზადდება…':'გაგზავნა WhatsApp-ზე'}</button>
-    <p className="yard-note">ნახაზი სიასთან ერთად მოგვივა და გეტყვით, ასე სწორად ჩაჯდება თუ არა: მზე, ჩრდილი, მანძილი ხეებს შორის.</p>
+    <button type="button" className="yard-send" disabled={sending||!lines.length} onClick={()=>void send()}><Send size={18} aria-hidden/>{sending?'ნახაზი მზადდება…':'გაგზავნა WhatsApp-ზე'}</button>
     <button type="button" className="yard-clear" disabled={!Object.keys(plan.cells).length} onClick={()=>{update({...plan,cells:{}});setStatus('ნახაზი გასუფთავდა.')}}><Trash2 size={16} aria-hidden/>ნახაზის გასუფთავება</button>
-    <p className="yard-storage">ნახაზი მხოლოდ ამ ბრაუზერში ინახება.</p>
    </aside>
   </div>
   <p className="sr-only" role="status" aria-live="polite">{status}</p>

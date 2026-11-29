@@ -12,7 +12,7 @@ export function sitemapEntries(data:{products:Item[];furniture:Item[];services:S
  const lists:[string,Row[]][]=[['/plants',data.products],['/furniture',data.furniture],['/services',data.services],['/garden-stories',stories]];
  const all=lists.flatMap(([,rows])=>rows);
  const page=(path:string,time:number)=>{const lastModified=iso(time);return {url:siteUrl(path),...(lastModified?{lastModified}:{})};};
- const entries:MetadataRoute.Sitemap=[page('/',newest(all)),...lists.map(([path,rows])=>page(path,newest(rows))),page('/contact',0)];
+ const entries:MetadataRoute.Sitemap=[page('/',newest(all)),...lists.map(([path,rows])=>page(path,newest(rows))),page('/contact',0),page('/privacy',0)];
  for(const [path,rows] of lists)for(const row of rows)if(row.slug)entries.push(page(path+'/'+encodeURIComponent(row.slug),changed(row)));
  // Older stories pages (?page=2 …), so every article is reachable through a listing page.
  const {rest}=splitStories(stories);for(let n=2;n<=pageCount(rest);n++)entries.push(page('/garden-stories?page='+n,newest(pageItems(rest,n))));

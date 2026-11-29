@@ -3,7 +3,7 @@ import type {GardenStory} from '@/lib/types';
 import ResponsiveImage from './responsive-image';
 import StoryDate from './story-date';
 import StoriesList from './stories-list';
-import {StoryTile} from './home-stories';
+import StoryCard from './story-card';
 import {WhatsAppIcon} from './contact-icons';
 import {leadSentences,readingMinutes,storiesPerPage} from '@/lib/story-list';
 
@@ -39,7 +39,7 @@ export function StoriesFirstPage({featured,rest}:{featured?:GardenStory;rest:Gar
 export function StoriesOtherPage({items,page,pages}:{items:GardenStory[];page:number;pages:number}){
  const link=(n:number)=>n<=1?'/garden-stories':'/garden-stories?page='+n;
  return <>
-  <ul className="stories-grid">{items.map(story=><li key={story.id}><StoryTile story={story}/></li>)}</ul>
+  <ul className="story-card-grid stories-grid">{items.map(story=><li key={story.id}><StoryCard story={story}/></li>)}</ul>
   <nav className="stories-pages" aria-label="გვერდები">
    <a className="button secondary" href={link(page-1)}>წინა გვერდი</a>
    <span>გვერდი {page} / {pages}</span>

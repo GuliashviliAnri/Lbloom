@@ -47,14 +47,17 @@ export function toggleCell(plan:YardPlan,cell:string,selected:string|null,eraser
 }
 
 const money=(n:number)=>n.toLocaleString('ka-GE',{maximumFractionDigits:2})+' ₾';
-export type SummaryLine={key:string;name:string;count:number;price:number|null;positions:{row:number;col:number}[]};
+export type SummaryLine={key:string;name:string;size?:string;count:number;price:number|null;positions:{row:number;col:number}[]};
+/**
+ * Every product in the "ჩემი ეზო" list with its quantity: the number of cells it fills on the plan,
+ * or the list quantity when it is not on the plan. One total for the whole page.
+ */
 export function planSummary(plan:YardPlan,entries:GardenEntry[],products:GardenProduct[]){
- const lines:SummaryLine[]=[];
+ const lines:SummaryLine[]=[];const cells=visibleCells(plan,entries);
  for(const entry of entries){
   const key=gardenKey(entry);const product=products.find(p=>p.item.id===entry.id&&p.kind===entry.kind);if(!product)continue;
-  const positions=visibleCells(plan,entries).filter(([,value])=>value===key).map(([cell])=>parseCell(cell)).sort((a,b)=>a.row-b.row||a.col-b.col);
-  if(!positions.length)continue;
-  lines.push({key,name:product.item.name.trim()+(entry.size?' ('+entry.size+')':''),count:positions.length,price:gardenPrice(product.item,entry.size),positions});
+  const positions=cells.filter(([,value])=>value===key).map(([cell])=>parseCell(cell)).sort((a,b)=>a.row-b.row||a.col-b.col);
+  lines.push({key,name:product.item.name.trim(),size:entry.size,count:positions.length||entry.quantity,price:gardenPrice(product.item,entry.size),positions});
  }
  const total=lines.reduce((sum,line)=>sum+(line.price??0)*line.count,0);
  const unknown=lines.filter(line=>line.price===null).reduce((sum,line)=>sum+line.count,0);
@@ -66,11 +69,14 @@ export function positionText(positions:{row:number;col:number}[]){
  for(const {row,col} of positions)rows.set(row,[...(rows.get(row)??[]),col+1]);
  return [...rows.entries()].map(([row,cols])=>'რიგი '+(row+1)+' (სვ. '+cols.join(', ')+')').join('; ');
 }
-/** Plain-text plan for WhatsApp: list with counts, positions and the total. */
-export function planMessage(plan:YardPlan,entries:GardenEntry[],products:GardenProduct[]){
+/** WhatsApp order text: one line per product (name, size, quantity, price), the total, then plan positions if any. */
+export function orderMessage(plan:YardPlan,entries:GardenEntry[],products:GardenProduct[]){
  const {lines,total,unknown}=planSummary(plan,entries,products);const size=yardSizes[plan.size];
- return ['გამარჯობა! ჩემი ეზოს ნახაზი ('+size.label+', '+size.cols+'×'+size.rows+' მ; რიგი 1 სახლის / შესასვლელის მხარესაა):',
-  ...lines.map(line=>line.name+' ×'+line.count+(line.price===null?', ფასი დასაზუსტებელია':', '+money(line.price*line.count))+': '+positionText(line.positions)),
-  (unknown?'ცნობილი ფასების ჯამი':'ჯამი')+': '+money(total),
-  'გთხოვთ დამიზუსტოთ, ასე სწორად ჩაჯდება თუ არა: მზე, ჩრდილი, მანძილი ხეებს შორის.'].join('\n');
+ const placed=lines.filter(line=>line.positions.length);
+ return ['გამარჯობა! მინდა შევუკვეთო:',
+  ...lines.map(line=>[line.name,line.size,line.count+' ც.',line.price===null?'ფასი დასაზუსტებელია':money(line.price*line.count)].filter(Boolean).join(', ')),
+  (unknown?'ჯამი (ცნობილი ფასებით)':'ჯამი')+': '+money(total),
+  ...(placed.length?['','ნახაზზე ('+size.cols+'×'+size.rows+' მ, რიგი 1 სახლის მხარესაა):',...placed.map(line=>line.name+(line.size?' '+line.size:'')+': '+positionText(line.positions))]:[])].join('\n');
 }
+/** wa.me link with the text encoded by encodeURIComponent. */
+export const orderWhatsAppUrl=(text:string)=>'https://wa.me/995574240286?text='+encodeURIComponent(text);

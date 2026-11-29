@@ -28,10 +28,15 @@ test('stored plans are validated',()=>{
  const plan=yard.parsePlan(JSON.stringify({size:'huge',cells:{'0,0':'plant:f','x':'a','20,1':'plant:f','1,1':5}}));
  assert.equal(plan.size,'medium');assert.deepEqual(Object.keys(plan.cells),['0,0']);
 });
-test('WhatsApp text lists counts, positions and the total',()=>{
- const plan={size:'medium',cells:{'0,1':'plant:f','0,3':'plant:f','2,0':'plant:f','4,4':'furniture:b'}};
- const text=yard.planMessage(plan,entries,products);
- assert.match(text,/ნაძვი ×3, 360 ₾: რიგი 1 \(სვ\. 2, 4\); რიგი 3 \(სვ\. 1\)/);
- assert.match(text,/სკამი ×1, ფასი დასაზუსტებელია: რიგი 5 \(სვ\. 5\)/);
- assert.match(text,/ცნობილი ფასების ჯამი: 360 ₾/);
+test('WhatsApp order: every product with size, quantity and price, the total, then plan positions',()=>{
+ const plan={size:'medium',cells:{'0,1':'plant:f','0,3':'plant:f','2,0':'plant:f'}};
+ const text=yard.orderMessage(plan,entries,products);
+ const lines=text.split('\n');
+ assert.equal(lines[0],'გამარჯობა! მინდა შევუკვეთო:');
+ assert.equal(lines[1],'ნაძვი, 3 ც., 360 ₾');
+ assert.equal(lines[2],'სკამი, 1 ც., ფასი დასაზუსტებელია');
+ assert.equal(lines[3],'ჯამი (ცნობილი ფასებით): 360 ₾');
+ assert.match(text,/ნაძვი: რიგი 1 \(სვ\. 2, 4\); რიგი 3 \(სვ\. 1\)/);
+ assert.ok(!/სკამი:/.test(text));
+ assert.ok(yard.orderWhatsAppUrl('ა ბ').startsWith('https://wa.me/995574240286?text=%E1%83%90%20'));
 });
