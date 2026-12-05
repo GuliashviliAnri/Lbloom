@@ -1869,3 +1869,72 @@ html {scroll-padding-top:96px;}
   background: #F0F5EC;
 }
 
+
+/* LBLOOM Soft Botanical Design */
+
+.site-shell {
+  --cream: #E2E8DE;
+  --surface: #F4F6EF;
+  --green: #38583C;
+  --line: #CCD6C6;
+  --card-radius: 20px;
+  background: #E2E8DE;
+}
+
+/* Rounded product cards */
+.site-shell .product-card,
+.site-shell .garden-picker-card,
+.site-shell .detail-copy {
+  background: #F4F6EF;
+  border: 1px solid #CCD6C6;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(38, 57, 44, 0.05);
+}
+
+/* Product buttons */
+.product-card .view {
+  border-radius: 50px;
+  background: #38583C;
+  color: #FFFFFF;
+  border-color: #38583C;
+  padding: 8px 18px;
+}
+
+/* Product spacing */
+.site-shell .product-grid {
+  gap: 24px;
+}
+
+/* Hero secondary button */
+.home-hero-actions .button.secondary {
+  background: #F4F6EF;
+  border-color: #38583C;
+}
+
+.home-hero-actions .button.secondary:hover {
+  background: #D5E0CF;
+}
+
+/* Consistent header background */
+.site-shell > header.site-header,
+.site-shell > header.site-header.is-scrolled {
+  background: #E2E8DE;
+}
+
+/* Mobile responsive */
+@media (max-width: 767px) {
+  .site-shell .product-card,
+  .site-shell .garden-picker-card {
+    border-radius: 16px;
+  }
+
+  .site-shell .product-grid {
+    gap: 12px;
+  }
+
+  .product-card .view {
+    padding: 8px 14px;
+  }
+}
+
