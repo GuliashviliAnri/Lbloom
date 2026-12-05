@@ -1861,3 +1861,11 @@ html {scroll-padding-top:96px;}
   }
 }
 
+
+/* Pale green product cards */
+.site-shell .product-card,
+.site-shell .garden-picker-card,
+.site-shell .detail-copy {
+  background: #F0F5EC;
+}
+
