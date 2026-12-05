@@ -1804,3 +1804,60 @@ html {scroll-padding-top:96px;}
 .hero-slides-frame {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9d7bd' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center 40%;background-size:56px;}
 .product-image,.story-card-v2-photo,.garden-picker-image,.service-row-photo,.story-featured-photo,.home-hero-photo {background-color:var(--accent);}
 .social-icon-links a svg {display:block;flex:0 0 auto;}
+
+/* LBLOOM visual refresh */
+
+/* White page background */
+.site-shell {
+  --cream: #ffffff;
+  background: #ffffff;
+}
+
+/* Ivory product cards */
+.site-shell .product-card,
+.site-shell .garden-picker-card,
+.site-shell .detail-copy {
+  background: #f3efe2;
+}
+
+/* Homepage buttons */
+.home-hero-actions .button {
+  border-radius: 999px;
+  min-height: 52px;
+  padding-inline: 28px;
+  font-weight: 650;
+  transition: background .2s ease,
+              box-shadow .2s ease,
+              transform .2s ease;
+}
+
+.home-hero-actions .button.secondary {
+  background: #f3efe2;
+}
+
+.home-hero-actions .button.secondary:hover {
+  background: var(--accent);
+}
+
+@media (hover: hover) {
+  .home-hero-actions .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px #26392c20;
+  }
+}
+
+/* Footer logo */
+.site-footer .brand img {
+  filter: grayscale(1) invert(1) brightness(1.65);
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-actions .button {
+    transition: none;
+  }
+  .home-hero-actions .button:hover {
+    transform: none;
+  }
+}
+
