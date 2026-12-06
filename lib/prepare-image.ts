@@ -8,7 +8,7 @@ export async function prepareImage(file:File,maxEdge=1600):Promise<File>{
   const context=canvas.getContext('2d');if(!context)return file;
   context.drawImage(image,0,0,canvas.width,canvas.height);
   const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,'image/webp',.84));
-  if(!blob)return file;
+  if(!blob||(ratio===1&&blob.size>=file.size))return file;
   return new File([blob],file.name.replace(/\.[^.]+$/,'')+(blob.type==='image/webp'?'.webp':'.png'),{type:blob.type,lastModified:file.lastModified});
  }finally{URL.revokeObjectURL(url)}
 }

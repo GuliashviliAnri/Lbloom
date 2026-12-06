@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- Prebuilt responsive WebP assets also work in the Sites runtime. */
 import {useEffect,useRef,useState,type ComponentProps} from 'react';
 import manifest from '@/lib/image-assets.json';
-const assets=manifest as Record<string,{src:string;srcSet:string;width:number;height:number}>;
+const assets=manifest as Record<string,{src:string;srcSet:string;avifSrcSet?:string;width:number;height:number}>;
 /**
  * Every image gets explicit width/height (prebuilt size, or the caller's hint) so the page never jumps,
  * and loads lazily unless it is marked as the first visible image (fetchPriority="high" or loading="eager").
@@ -18,5 +18,16 @@ export default function ResponsiveImage({src,alt='',sizes='(max-width:767px) 72v
  // An image that already failed before the page became interactive never fires onError again.
  useEffect(()=>{const img=ref.current;if(img?.complete&&img.naturalWidth===0&&img.currentSrc)setFailed(true)},[src]);
  if(!src||failed)return null;
- return <img ref={setRef} decoding="async" loading={loading??(fetchPriority==='high'?'eager':'lazy')} fetchPriority={fetchPriority} width={asset?.width??width} height={asset?.height??height} {...props} src={asset?.src??src} alt={alt} srcSet={asset?.srcSet} sizes={asset?sizes:undefined} onError={event=>{setFailed(true);onError?.(event)}}/>;
+ const img = <img ref={setRef} decoding="async" loading={loading??(fetchPriority==='high'?'eager':'lazy')} fetchPriority={fetchPriority} width={asset?.width??width} height={asset?.height??height} {...props} src={asset?.src??src} alt={alt} srcSet={asset?.srcSet} sizes={asset?sizes:undefined} onError={event=>{setFailed(true);onError?.(event)}}/>;
+
+ return asset?.avifSrcSet
+  ? <picture style={{display:'contents'}}>
+      <source
+        type="image/avif"
+        srcSet={asset.avifSrcSet}
+        sizes={sizes}
+      />
+      {img}
+    </picture>
+  : img;
 }
