@@ -10,6 +10,6 @@ export default function TopGeCounter(){
  if(!enabled)return null;
  return <div className="top-ge-counter">
   <div id="top-ge-counter-container" data-site-id="119031"/>
-  <Script id="top-ge-counter-script" async src="//counter.top.ge/counter.js" strategy="afterInteractive"/>
+  <Script id="top-ge-counter-script" async src="//counter.top.ge/counter.js" strategy="lazyOnload"/>
  </div>;
 }

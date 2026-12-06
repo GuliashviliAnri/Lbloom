@@ -26,7 +26,7 @@ export function Header({settings:s}:{settings:Settings}){
  const close=(focusButton=false)=>{setOpen(false);if(focusButton)menuButton.current?.focus()};
  return <header className={'site-header'+(scrolled?' is-scrolled':'')+(open?' is-open':'')} onKeyDown={event=>{if(event.key==='Escape'&&open)close(true)}}>
   <div className="container site-header-bar">
-   <a href="/" className="brand"><img src="/logo-mark.webp" alt="" width={52} height={52}/><span><b>LBLOOM</b><small>საბაღე ცენტრი</small></span></a>
+   <a href="/" className="brand"><img src="/logo-mark-ui.webp" alt="" width={52} height={52}/><span><b>LBLOOM</b><small>საბაღე ცენტრი</small></span></a>
    <JellyNav links={nav} pathname={pathname}/>
    <div className="site-header-actions">
     <a className="site-header-phone" href={phoneHref(s.phone)}><Phone size={17} aria-hidden="true"/>{s.phone}</a>
