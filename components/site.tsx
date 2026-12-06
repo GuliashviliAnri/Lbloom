@@ -2,24 +2,24 @@
 import {Header} from './site-header';
 import {nav} from './site-navigation';
 import {GardenAddButton} from './garden-list';
-import {itemVariants,cheapestVariant} from '@/lib/variants';
+import {itemVariants} from '@/lib/variants';
 import TopGeCounter from '@/components/top-ge-counter';
-import HomeProducts from './home-products';
+
 import ResponsiveImage from './responsive-image';
 import {phoneHref} from '@/lib/phone';
 import {BrandIcon,brandColors,type Brand} from './brand-icons';
 import {georgianAddress} from '@/lib/shop';
-import {PlantCareChips,PlantCareSection,FurnitureDetailsSection} from './plant-care';
-import {hasText} from '@/lib/plant-care';
+
+
 import DirectionIcon from './direction-icon';
 import {WhatsAppIcon,MessengerIcon} from './contact-icons';
 
-import ProductGallery from './product-gallery';
+
 import Price from './price';
 import {hasDiscount} from '@/lib/pricing';
 import SocialLinks from './social-links';
 import {heightInCentimeters} from '@/lib/measurements';
-import {useState} from 'react';import {Phone,Clock,MapPin,Flame,Truck} from 'lucide-react';import type {Item,Service,Settings} from '@/lib/types';
+import {Phone,Clock,MapPin,Flame,Truck} from 'lucide-react';import type {Item,Service,Settings} from '@/lib/types';
 
 export function Button({href,children,secondary=false}:{href:string;children:React.ReactNode;secondary?:boolean}){return <a className={'button '+(secondary?'secondary':'')} href={href}>{children}</a>}
 /** Site navbar (lb-NavFooter.png): logo, menu and phone + "ჩემი ეზო" on one line; sticky, turning white
@@ -83,12 +83,25 @@ export function LocationSection({settings:s,title="ლოკაცია",headin
  if(page)return <div className="location-section location-page">{grid}</div>;
  return <section className="location-section" id="location"><div className="container"><SectionHeader title={title} level={headingLevel}/>{grid}</div></section>;
 }
-export function Gallery({item}:{item:Item}){return <ProductGallery item={item}/>;}
-function SizePicker({item,size,onChange}:{item:Item;size:string;onChange:(size:string)=>void}){return <fieldset className="product-sizes"><legend>აირჩიეთ ზომა</legend><div className="product-size-options">{itemVariants(item).map(v=><button key={v.size} type="button" aria-pressed={v.size===size} className={v.size===size?'is-active':''} onClick={()=>onChange(v.size)}><strong>{v.size}</strong><Price price={v.price} salePrice={v.sale_price}/></button>)}</div></fieldset>}
-export function ProductDetail({item,settings:s,furniture=false,related=[]}:{item:Item;settings:Settings;furniture?:boolean;related?:Item[]}){
- const variants=itemVariants(item);
- const [size,setSize]=useState(()=>(cheapestVariant(variants)??variants[0])?.size??'');
- const chosen=variants.find(v=>v.size===size)??null;
- const price=chosen?chosen.price:item.price;const sale=chosen?chosen.sale_price:item.sale_price;
- const wa=s.whatsapp_url+'?text='+encodeURIComponent('გამარჯობა, მაინტერესებს '+item.name+(chosen?' ('+chosen.size+')':'')+'.');
- return <Shell settings={s}><div className="container detail product-detail"><div className="breadcrumbs"><a href="/">მთავარი</a><span>/</span><a href={furniture?'/furniture':'/plants'}>{furniture?'ეზოს ავეჯი':'მცენარეები'}</a><span>/</span>{item.name}</div><div className="detail-grid"><Gallery item={item}/><div className="detail-copy"><span className="eyebrow">{furniture?'ეზოს ავეჯი':'მცენარეები'}</span><h1>{item.name}</h1>{!furniture&&hasText(item.latin_name)&&<p className="latin-name" lang="la">{item.latin_name}</p>}{!furniture&&<PlantCareChips care={item}/>}<div className="detail-price"><Price price={price} salePrice={sale}/>{hasDiscount(price,sale)&&<span className="detail-sale-label"><Flame size={15} aria-hidden="true"/>ფასდაკლება</span>}</div>{chosen&&<SizePicker item={item} size={chosen.size} onChange={setSize}/>}<dl className="product-specs">{!chosen&&<div><dt>{furniture?'კომპლექტაცია / ზომა':'სიმაღლე'}</dt><dd>{furniture?item.dimensions_or_set_details:heightInCentimeters(item.height??'')}</dd></div>}<div><dt>მარაგის სტატუსი</dt><dd className="detail-stock">{item.is_in_stock?'მარაგშია':'ხელმისაწვდომობა დააზუსტეთ'}</dd></div></dl><div className="detail-description"><h2>პროდუქტის შესახებ</h2><p>{item.description}</p></div><div className="detail-inquiry"><GardenAddButton item={item} furniture={furniture} size={chosen?.size}/><span>დაგვიკავშირდით პროდუქტის შესაკვეთად</span><div className="contact-actions">{s.whatsapp_url&&<Button href={wa}><WhatsAppIcon/>WhatsApp</Button>}{s.messenger_url&&<Button href={s.messenger_url} secondary><MessengerIcon/>Messenger</Button>}</div></div></div></div>{furniture?<FurnitureDetailsSection details={item}/>:<PlantCareSection care={item}/>}{related.length>0&&<section className="related-products" aria-label="მსგავსი პროდუქტები"><SectionHeader title="მსგავსი პროდუქტები"/><HomeProducts items={related} furniture={furniture}/></section>}</div></Shell>}
+
+
+
+
+import {ProductDetail as ProductDetailContent} from './product-detail';
+
+export function ProductDetail({
+  item,settings,furniture=false,related=[]
+}:{
+  item:Item;
+  settings:Settings;
+  furniture?:boolean;
+  related?:Item[];
+}){
+  return <Shell settings={settings}>
+    <ProductDetailContent
+      item={item}
+      settings={settings}
+      furniture={furniture}
+      related={related}/>
+  </Shell>;
+}
