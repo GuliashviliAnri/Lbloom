@@ -65,7 +65,7 @@ async function upload(files:FileList|null,field:string){
   for(const original of list){
    const file=await prepareImage(original,1600);
    const bucket='product-images';const name=crypto.randomUUID()+'.'+file.type.split('/')[1];
-   const {error}=await supabase.storage.from(bucket).upload(name,file,{contentType:file.type,upsert:false});if(error)throw error;
+   const {error}=await supabase.storage.from(bucket).upload(name,file,{contentType:file.type,cacheControl:'31536000',upsert:false});if(error)throw error;
    urls.push(supabase.storage.from(bucket).getPublicUrl(name).data.publicUrl);
   }
  }catch{setMessage('ფოტოს ატვირთვა ვერ მოხერხდა. სცადეთ ხელახლა.')}
