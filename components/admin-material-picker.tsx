@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect,useState} from "react";
-import {Plus} from "lucide-react";
+import {Plus,X} from "lucide-react";
 import {supabase} from "@/lib/supabase";
 
 export default function AdminMaterialPicker({
@@ -77,52 +77,59 @@ export default function AdminMaterialPicker({
     setBusy(false);
   }
 
-  return <div className="admin-material-picker">
-    <div className="admin-material-heading">
-      <strong>მასალა</strong>
-      <button type="button"
-        className="admin-plain-button"
-        onClick={()=>setAdding(!adding)}>
-        <Plus size={16}/> დამატება
-      </button>
-    </div>
+  return <div className="admin-category-picker">
+    <label>
+      მასალა
+      <select
+        value={value}
+        disabled={busy}
+        onChange={e=>onChange(e.target.value)}>
+        <option value="">აირჩიეთ მასალა</option>
+        {choices.map(material=>
+          <option key={material} value={material}>
+            {material}
+          </option>
+        )}
+      </select>
+    </label>
 
-    <div className="admin-material-options">
-      {choices.map(material=>
-        <label key={material}>
-          <input type="radio"
-            name="furniture-material"
-            checked={value===material}
-            onChange={()=>onChange(material)}/>
-          <span>{material}</span>
-        </label>
-      )}
+    <button
+      type="button"
+      className="admin-plain-button"
+      disabled={busy}
+      onClick={()=>{setAdding(!adding);setError("")}}>
+      {adding?<X size={16}/>:<Plus size={16}/>}
+      {adding?"დახურვა":"მასალის დამატება"}
+    </button>
 
-      {value&&<button type="button"
-        className="admin-plain-button"
-        onClick={()=>onChange("")}>
-        გასუფთავება
-      </button>}
-    </div>
+    {adding&&<div className="admin-new-category">
+      <label>
+        მასალის დასახელება
+        <input
+          type="text"
+          maxLength={120}
+          value={name}
+          placeholder="მაგალითად: რატანი"
+          onChange={e=>setName(e.target.value)}
+          onKeyDown={e=>{
+            if(e.key==="Enter"){
+              e.preventDefault();
+              void add();
+            }
+          }}/>
+      </label>
 
-    {adding&&<div className="admin-material-add">
-      <input type="text"
-        maxLength={120}
-        value={name}
-        placeholder="ახალი მასალის დასახელება"
-        onChange={e=>setName(e.target.value)}/>
-      <button type="button"
+      <button
+        type="button"
         className="button"
         disabled={busy||!name.trim()}
         onClick={()=>void add()}>
-        {busy?"ინახება…":"მასალის დამატება"}
+        {busy?"ემატება…":"დამატება და არჩევა"}
       </button>
     </div>}
 
-    {error&&<p role="alert">{error}</p>}
-
-    <p className="admin-field-hint">
-      არჩეული მასალა გამოიყენება საიტის ფილტრაციაში.
-    </p>
+    {error&&<p className="admin-field-hint" role="alert">
+      {error}
+    </p>}
   </div>;
 }
