@@ -32,7 +32,7 @@ export function StoriesQuestion(){
 /** Page 1: featured + first 6 (more on "მეტის ნახვა"). */
 export function StoriesFirstPage({featured,rest}:{featured?:GardenStory;rest:GardenStory[]}){
  if(!featured)return <p className="empty">საბაღე ამბები მალე დაემატება.</p>;
- return <><FeaturedStory story={featured}/>{rest.length>0&&<StoriesList stories={rest} first={storiesPerPage} step={storiesPerPage}/>}</>;
+ return <><ul className="story-card-grid stories-grid"><li><StoryCard story={featured}/></li>{rest.slice(0,2).map(story=><li key={story.id}><StoryCard story={story}/></li>)}</ul>{rest.length>2&&<StoriesList stories={rest.slice(2)} first={storiesPerPage-2} step={storiesPerPage}/>}</>;
 }
 
 /** Pages 2, 3 …: plain crawlable lists with previous/next links. */

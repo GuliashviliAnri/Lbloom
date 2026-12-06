@@ -3,7 +3,7 @@ import {pageMetadata,breadcrumbData} from '@/lib/seo';
 import StructuredData from '@/components/structured-data';
 import {catalog} from '@/lib/catalog';
 import {Shell} from '@/components/site';
-import {StoriesOtherPage,StoriesQuestion} from '@/components/stories-page';
+import {StoriesOtherPage} from '@/components/stories-page';
 import {splitStories,pageCount,pageItems} from '@/lib/story-list';
 export const revalidate=86400;
 // Older articles as normal pages so search engines find all of them. Reached as
@@ -19,6 +19,6 @@ export async function generateMetadata({params}:{params:Promise<{page:string}>})
 export default async function Page({params}:{params:Promise<{page:string}>}){
  const {page:raw}=await params;const {d,page,pages,items}=await load(raw);
  return <Shell settings={d.settings}>{d.connected&&<StructuredData data={breadcrumbData([{name:'მთავარი',path:'/'},{name:'საბაღე ამბები',path:'/garden-stories'},{name:'გვერდი '+page,path:'/garden-stories?page='+page}])}/>}
-  <section className="container section page-section stories-page"><h1>საბაღე ამბები: გვერდი {page}</h1><StoriesOtherPage items={items} page={page} pages={pages}/><StoriesQuestion/></section>
+  <section className="container section page-section stories-page"><h1>საბაღე ამბები: გვერდი {page}</h1><StoriesOtherPage items={items} page={page} pages={pages}/></section>
  </Shell>;
 }

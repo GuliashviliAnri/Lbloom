@@ -1,4 +1,5 @@
 "use client";
+import JellyNav from "./jelly-nav";
 import {GardenListLink,GardenAddButton} from './garden-list';
 import {itemVariants,cheapestVariant} from '@/lib/variants';
 import TopGeCounter from '@/components/top-ge-counter';
@@ -37,7 +38,7 @@ export function Header({settings:s}:{settings:Settings}){
  return <header className={'site-header'+(scrolled?' is-scrolled':'')+(open?' is-open':'')} onKeyDown={event=>{if(event.key==='Escape'&&open)close(true)}}>
   <div className="container site-header-bar">
    <a href="/" className="brand"><img src="/logo-mark.webp" alt="" width={52} height={52}/><span><b>LBLOOM</b><small>საბაღე ცენტრი</small></span></a>
-   <nav className="site-nav" aria-label="მთავარი ნავიგაცია">{nav.map(([name,href])=><a href={href} key={href} aria-current={isActive(href)?'page':undefined}>{name}</a>)}</nav>
+   <JellyNav links={nav} pathname={pathname}/>
    <div className="site-header-actions">
     <a className="site-header-phone" href={phoneHref(s.phone)}><Phone size={17} aria-hidden="true"/>{s.phone}</a>
     <GardenListLink/>

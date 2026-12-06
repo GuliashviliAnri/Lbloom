@@ -1,16 +1,46 @@
 "use client";
 import {useEffect,useId,useRef,useState} from 'react';
-import {Search,X} from 'lucide-react';
+import {Search,X,SlidersHorizontal} from 'lucide-react';
 import type {Item,Category} from '@/lib/types';
 import {filterPlants,filterFurniture} from '@/lib/catalog-filter';
 import {plantFilterGroups,resolvePlantGroup} from '@/lib/plant-groups';
 import {furnitureFilterCategories,resolveFurnitureCategory} from '@/lib/furniture-categories';
 import {ProductCard,FurnitureCard} from './site';
+function prices(item: Item) {
+ const values = [item, ...(item.variants ?? [])]
+   .map(v => v.sale_price != null && v.price != null && v.sale_price < v.price
+     ? v.sale_price : v.price)
+   .filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+ return values;
+}
+
+function heightValues(item: Item) {
+ const values = (item.variants ?? []).map(v => v.size);
+ if (item.height) values.push(item.height);
+ return values.flatMap(value => {
+   const nums = value.match(/\d+(?:[.,]\d+)?/g) ?? [];
+   const factor = /სმ|cm/i.test(value) ? 1 : /მ|\bm\b/i.test(value) ? 100 : 1;
+   return nums.map(n => Number(n.replace(',', '.')) * factor);
+ });
+}
+
 export default function CatalogList({items,categories=[],furniture=false}:{items:Item[];categories?:Category[];furniture?:boolean}) {
  // The page is prerendered without query strings, so the server HTML always holds the full list
  // and URL filters (?category=, ?q=) are applied after hydration.
  const [category,setCategory]=useState('all');
  const [search,setSearch]=useState('');
+ const limit=Math.max(50,Math.ceil(Math.max(0,...items.flatMap(prices))/50)*50);
+ const [maxPrice,setMaxPrice]=useState(limit);
+ const [materials,setMaterials]=useState<string[]>([]);
+ const [lights,setLights]=useState<string[]>([]);
+ const [heights,setHeights]=useState<string[]>([]);
+ const [filtersOpen,setFiltersOpen]=useState(false);
+ const materialOptions=Array.from(new Set(
+   items.map(item=>item.material?.trim()).filter((v):v is string=>!!v)
+ ));
+ const toggle=(values:string[],value:string)=>values.includes(value)
+   ?values.filter(v=>v!==value):[...values,value];
+
  const [urlRead,setUrlRead]=useState(false);
  const searchId=useId();const summary=useRef<HTMLDivElement>(null);
  useEffect(()=>{
@@ -32,17 +62,105 @@ export default function CatalogList({items,categories=[],furniture=false}:{items
  const groups=furniture?furnitureFilterCategories(items,categories):plantFilterGroups(items,categories);
  const allLabel=furniture?'ყველა ეზოს ავეჯი':'ყველა მცენარე';
  const selected=groups.find(c=>c.slug===category);
- const list=furniture?filterFurniture(items,{category,search},categories):filterPlants(items,categories,{category,search});
- const filtered=category!=='all'||search.trim()!=='';
- const reset=()=>{setCategory('all');setSearch('')};
- return <div className={'plant-catalog'+(furniture?' furniture-catalog':'')}>
-  <aside className="plant-filters" aria-label={furniture?'ეზოს ავეჯის ფილტრები':'მცენარეების ფილტრები'}>
-   <div className="filter-heading"><h2>კატეგორიები</h2><span>{groups.length}</span></div>
-   <div className="desktop-categories">
-    <button type="button" className="category-option" aria-pressed={category==='all'} onClick={()=>setCategory('all')}><span>{allLabel}</span><small>{items.length}</small></button>
-    {groups.map(c=><button type="button" className="category-option" key={c.slug} aria-pressed={category===c.slug} onClick={()=>setCategory(c.slug)}><span>{c.name}</span><small>{c.count}</small></button>)}
+ const baseList=furniture?filterFurniture(items,{category,search},categories):filterPlants(items,categories,{category,search});
+ const list=baseList.filter(item=>{
+  if(maxPrice<limit && !prices(item).some(price=>price<=maxPrice))return false;
+  if(furniture && materials.length &&
+     !materials.includes(item.material?.trim()??''))return false;
+  if(!furniture && lights.length &&
+     !item.light?.some(value=>lights.includes(value)))return false;
+  if(!furniture && heights.length){
+   const sizes=heightValues(item);
+   if(!sizes.length)return false;
+   const low=Math.min(...sizes),high=Math.max(...sizes);
+   if(!heights.some(value=>
+     value==='small'?low<=50:
+     value==='medium'?high>50&&low<=100:
+     value==='large'?high>100&&low<=200:
+     high>200))return false;
+  }
+  return true;
+ });
+ const filtered=category!=='all'||search.trim()!==''||
+  maxPrice<limit||materials.length>0||lights.length>0||heights.length>0;
+ const reset=()=>{
+  setCategory('all');setSearch('');setMaxPrice(limit);
+  setMaterials([]);setLights([]);setHeights([]);
+ };
+ return <div className={'plant-catalog refined-catalog'+(furniture?' furniture-catalog':'')}>
+  <aside className="plant-filters refined-filters">
+   <button className="mobile-filter-toggle" type="button"
+    aria-expanded={filtersOpen}
+    onClick={()=>setFiltersOpen(!filtersOpen)}>
+    <SlidersHorizontal size={19}/>ფილტრები
+    <span>{filtersOpen?'−':'+'}</span>
+   </button>
+   <div className={'filter-panel'+(filtersOpen?' is-open':'')}>
+    <h2>ფილტრები</h2>
+    <fieldset className="filter-group">
+     <legend>ფასი (₾)</legend>
+     <input className="price-range" type="range"
+      aria-label="მაქსიმალური ფასი"
+      min={0} max={limit} step={1} value={maxPrice}
+      onChange={e=>setMaxPrice(Number(e.target.value))}/>
+     <div className="filter-price-labels">
+      <span>0 ₾</span><strong>{maxPrice} ₾</strong>
+     </div>
+    </fieldset>
+    <fieldset className="filter-group">
+     <legend>კატეგორიები</legend>
+     {[{slug:'all',name:allLabel,count:items.length},...groups].map(c=>
+      <label className="round-filter" key={c.slug}>
+       <input type="radio" name={searchId+'category'}
+        checked={category===c.slug}
+        onChange={()=>setCategory(c.slug)}/>
+       <span>{c.name}</span><small>{c.count}</small>
+      </label>
+     )}
+    </fieldset>
+    {furniture?<fieldset className="filter-group">
+     <legend>მასალა</legend>
+     {materialOptions.map(m=>
+      <label className="round-filter" key={m}>
+       <input type="checkbox" checked={materials.includes(m)}
+        onChange={()=>setMaterials(toggle(materials,m))}/>
+       <span>{m}</span>
+      </label>
+     )}
+     {!materialOptions.length&&
+      <p className="muted">მასალები მალე დაემატება.</p>}
+    </fieldset>:<>
+     <fieldset className="filter-group">
+      <legend>სიმაღლე</legend>
+      {[['small','50 სმ-მდე'],['medium','50–100 სმ'],
+        ['large','100–200 სმ'],['tall','200 სმ-ზე მეტი']].map(([v,t])=>
+       <label className="round-filter" key={v}>
+        <input type="checkbox" checked={heights.includes(v)}
+         onChange={()=>setHeights(toggle(heights,v))}/>
+        <span>{t}</span>
+       </label>
+      )}
+     </fieldset>
+     <fieldset className="filter-group">
+      <legend>მზის მოთხოვნა</legend>
+      {[['sun','მზე'],['part_shade','ნახევარჩრდილი'],
+        ['shade','ჩრდილი']].map(([v,t])=>
+       <label className="round-filter" key={v}>
+        <input type="checkbox" checked={lights.includes(v)}
+         onChange={()=>setLights(toggle(lights,v))}/>
+        <span>{t}</span>
+       </label>
+      )}
+     </fieldset>
+    </>}
+    <button type="button" className="filter-reset" onClick={reset}>
+     ფილტრების გასუფთავება
+    </button>
+    <button type="button" className="filter-done button"
+     onClick={()=>setFiltersOpen(false)}>
+     შედეგების ნახვა
+    </button>
    </div>
-   <label className="mobile-category">კატეგორია<select value={category} onChange={e=>setCategory(e.target.value)}><option value="all">{allLabel} ({items.length})</option>{groups.map(c=><option key={c.slug} value={c.slug}>{c.name} ({c.count})</option>)}</select></label>
   </aside>
   <div className="plant-results">
    <form className="catalog-toolbar catalog-search" role="search" onSubmit={e=>{e.preventDefault();summary.current?.focus()}}>

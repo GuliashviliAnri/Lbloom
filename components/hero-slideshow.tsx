@@ -1,4 +1,5 @@
 'use client';
+import {ChevronLeft,ChevronRight} from 'lucide-react';
 /* eslint-disable @next/next/no-html-link-for-pages -- Native links preserve navigation in the Sites runtime. */
 import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {GardenStory} from '@/lib/types';
@@ -42,6 +43,16 @@ export default function HeroSlideshow({stories}:{stories:GardenStory[]}){
     <span className="hero-slide-copy"><StoryDate value={story.created_at}/><span className="hero-slide-title">{story.title}</span><span className="hero-slide-read">წაიკითხე</span></span>
    </a>})}
   </div>
+  {count>1&&<>
+    <button type="button" className="hero-arrow hero-prev"
+     aria-label="წინა ამბავი" onClick={()=>go(active-1)}>
+     <ChevronLeft size={20}/>
+    </button>
+    <button type="button" className="hero-arrow hero-next"
+     aria-label="შემდეგი ამბავი" onClick={()=>go(active+1)}>
+     <ChevronRight size={20}/>
+    </button>
+  </>}
   {count>1&&<div className="hero-slide-dots">{slides.map((story,i)=><button key={story.id} type="button" aria-label={'სტატია '+(i+1)+' '+count+'-დან'} aria-current={i===active?'true':undefined} onClick={()=>go(i)}><span/></button>)}</div>}
   </div>
   <a className="hero-slides-all" href="/garden-stories">ყველა ამბავი<DirectionIcon size={16}/></a>
