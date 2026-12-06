@@ -5,7 +5,7 @@ import type {Item,Category} from '@/lib/types';
 import {filterPlants,filterFurniture} from '@/lib/catalog-filter';
 import {plantFilterGroups,resolvePlantGroup} from '@/lib/plant-groups';
 import {furnitureFilterCategories,resolveFurnitureCategory} from '@/lib/furniture-categories';
-import {ProductCard,FurnitureCard} from './site';
+import {ProductCard,FurnitureCard} from './product-card';
 function prices(item: Item) {
  const values = [item, ...(item.variants ?? [])]
    .map(v => v.sale_price != null && v.price != null && v.sale_price < v.price

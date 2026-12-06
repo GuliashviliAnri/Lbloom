@@ -13,7 +13,7 @@ import {WhatsAppIcon,MessengerIcon} from './contact-icons';
 import ProductGallery from './product-gallery';
 import HomeProducts from './home-products';
 import Price from './price';
-import {Button,SectionHeader} from './site';
+import {Button,SectionHeader} from './site-ui';
 
 export function Gallery({item}:{item:Item}){return <ProductGallery item={item}/>;}
 

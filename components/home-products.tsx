@@ -2,7 +2,7 @@
 import {useId} from 'react';
 import useSmoothPage from './use-smooth-page';
 import type {Item} from '@/lib/types';
-import {ProductCard} from './site';
+import {ProductCard} from './product-card';
 import DirectionIcon from './direction-icon';
 import usePageSwipe from './use-page-swipe';
 import useCardPageSize from './use-card-page-size';

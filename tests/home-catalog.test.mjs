@@ -14,7 +14,7 @@ function compile(file,deps){const exports={};runInNewContext(ts.transpileModule(
 function children(tree){return [tree,...(Array.isArray(tree)?tree:tree?.props?.children?[tree.props.children]:[]).flatMap(v=>Array.isArray(v)?v.flatMap(children):v&&typeof v==='object'?children(v):[])];}
 test('home products page through four cards, keeping the fifth hidden until next, with correct boundaries',()=>{
  let state=0;
- const Pager=compile('../components/home-products.tsx',{react:{useId:()=> 'cards',useState:()=>[state,v=>{state=v}]},'./site':{ProductCard:()=>null},'./direction-icon':{default:()=>null},'./use-page-swipe':{default:()=>({})},'./use-card-page-size':{default:()=>4}}).default;
+ const Pager=compile('../components/home-products.tsx',{react:{useId:()=> 'cards',useState:()=>[state,v=>{state=v}]},'./product-card':{ProductCard:()=>null},'./direction-icon':{default:()=>null},'./use-page-swipe':{default:()=>({})},'./use-card-page-size':{default:()=>4}}).default;
  const items=Array.from({length:9},(_,i)=>({id:String(i+1)}));
  const render=()=>Pager({items});
  const cards=t=>children(t).filter(n=>n?.props?.item).map(n=>n.props.item.id);
@@ -25,7 +25,7 @@ test('home products page through four cards, keeping the fifth hidden until next
  buttons(tree)[0].props.onClick();assert.deepEqual(cards(render()),['5','6','7','8']);
 });
 test('four or fewer products need no page controls',()=>{
- const Pager=compile('../components/home-products.tsx',{react:{useId:()=> 'cards',useState:()=>[0,()=>{}]},'./site':{ProductCard:()=>null},'./direction-icon':{default:()=>null},'./use-page-swipe':{default:()=>({})},'./use-card-page-size':{default:()=>4}}).default;
+ const Pager=compile('../components/home-products.tsx',{react:{useId:()=> 'cards',useState:()=>[0,()=>{}]},'./product-card':{ProductCard:()=>null},'./direction-icon':{default:()=>null},'./use-page-swipe':{default:()=>({})},'./use-card-page-size':{default:()=>4}}).default;
  assert.equal(children(Pager({items:[{id:'1'}],furniture:true})).filter(n=>n?.type==='button').length,0);
 });
 test('catalog includes every product and applies manual order before newest-first ties',async()=>{
@@ -42,7 +42,7 @@ test('catalog includes every product and applies manual order before newest-firs
 
 test('responsive paging preserves the visible product across resize',()=>{
  let offset=0,size=4;
- const Pager=compile('../components/home-products.tsx',{react:{useId:()=> 'cards',useState:()=>[offset,v=>{offset=v}]},'./site':{ProductCard:()=>null},'./direction-icon':{default:()=>null},'./use-page-swipe':{default:()=>({})},'./use-card-page-size':{default:()=>size}}).default;
+ const Pager=compile('../components/home-products.tsx',{react:{useId:()=> 'cards',useState:()=>[offset,v=>{offset=v}]},'./product-card':{ProductCard:()=>null},'./direction-icon':{default:()=>null},'./use-page-swipe':{default:()=>({})},'./use-card-page-size':{default:()=>size}}).default;
  const items=Array.from({length:9},(_,i)=>({id:String(i+1)}));
  const render=()=>Pager({items});
  const cards=t=>children(t).filter(n=>n?.props?.item).map(n=>n.props.item.id);
@@ -89,7 +89,7 @@ test('mobile uses native scrolling, tablet two, and desktop four',()=>{
 });
 
 test('mobile keeps all full-size cards available to native touch scrolling',()=>{
- const Pager=compile('../components/home-products.tsx',{react:{useId:()=> 'cards',useState:()=>[4,()=>{}]},'./site':{ProductCard:()=>null},'./direction-icon':{default:()=>null},'./use-page-swipe':{default:()=>({onTouchEnd:()=>{}})},'./use-card-page-size':{default:()=>0}}).default;
+ const Pager=compile('../components/home-products.tsx',{react:{useId:()=> 'cards',useState:()=>[4,()=>{}]},'./product-card':{ProductCard:()=>null},'./direction-icon':{default:()=>null},'./use-page-swipe':{default:()=>({onTouchEnd:()=>{}})},'./use-card-page-size':{default:()=>0}}).default;
  const items=Array.from({length:9},(_,i)=>({id:String(i)}));
  const tree=Pager({items});
  assert.equal(children(tree).filter(n=>n?.props?.item).length,9);
