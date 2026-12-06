@@ -10,9 +10,9 @@ test('floating drag follows the pointer, commits on release, and cancels without
  function fixture(){
   const output={},changes=[],saves=[],ghosts=[],frames=new Map();let frameId=0;
   function node(row,i){const style={removeProperty:key=>{delete style[key];}};return {dataset:{orderId:row.id},style,classList:{add:()=>{},remove:()=>{}},getBoundingClientRect:()=>({top:i*50,height:50,left:20,width:300}),cloneNode:()=>({style:{},classList:{add:()=>{}},setAttribute:()=>{},removeAttribute:()=>{},remove(){ghosts.splice(ghosts.indexOf(this),1);}})};}
-  const elements=rows.map(node);const root={dataset:{},querySelectorAll:()=>elements};const target={closest:selector=>selector==='.admin-list'?root:elements[2],focus:()=>{},setPointerCapture:()=>{},hasPointerCapture:()=>true,releasePointerCapture:()=>{}};
-  const window={scrollY:0,innerHeight:800,scrollBy:()=>{},matchMedia:()=>({matches:false}),requestAnimationFrame:fn=>{frames.set(++frameId,fn);return frameId;},cancelAnimationFrame:id=>frames.delete(id)};
-  runInNewContext(code,{exports:output,window,document:{body:{appendChild:ghost=>ghosts.push(ghost)}},require:name=>name==='react'?{useRef:value=>({current:value}),useState:value=>[value,()=>{}],useEffect:()=>{}}:name==='@/lib/catalog-order'?exports:require(name)});
+  const elements=rows.map(node);const root={dataset:{},querySelectorAll:()=>elements};const target={closest:selector=>selector==='.admin-list'?root:elements[2],focus:()=>{},setPointerCapture:()=>{},hasPointerCapture:()=>true,releasePointerCapture:()=>{},addEventListener:()=>{},removeEventListener:()=>{}};
+  const window={addEventListener:()=>{},removeEventListener:()=>{},scrollY:0,innerHeight:800,scrollBy:()=>{},matchMedia:()=>({matches:false}),requestAnimationFrame:fn=>{frames.set(++frameId,fn);return frameId;},cancelAnimationFrame:id=>frames.delete(id)};
+  runInNewContext(code,{exports:output,window,document:{addEventListener:()=>{},removeEventListener:()=>{},body:{appendChild:ghost=>ghosts.push(ghost)}},require:name=>name==='react'?{useRef:value=>({current:value}),useState:value=>[value,()=>{}],useEffect:()=>{}}:name==='@/lib/catalog-order'?exports:require(name)});
   const props=output.default({id:'c',title:'Third',rows,onChange:next=>changes.push(ids(next)),onSave:(next,before)=>saves.push([ids(next),ids(before)])}).props;
   const event=y=>({button:0,pointerId:1,clientX:70,clientY:y,currentTarget:target,preventDefault:()=>{}});
   function frame(){const [key,fn]=frames.entries().next().value;frames.delete(key);fn();}

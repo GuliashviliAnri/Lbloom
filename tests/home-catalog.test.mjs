@@ -5,7 +5,12 @@ import {runInNewContext} from 'node:vm';
 import {createRequire} from 'node:module';
 import ts from 'typescript';
 const require=createRequire(import.meta.url);
-function compile(file,deps){const exports={};runInNewContext(ts.transpileModule(readFileSync(new URL(file,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,require:n=>n==='react'?{...require(n),...deps[n]}:deps[n]??require(n)});return exports;}
+function compile(file,deps){const exports={};runInNewContext(ts.transpileModule(readFileSync(new URL(file,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,require:n=>n==='react'?{...require(n),...deps[n]}:n==='./use-smooth-page'
+ ? {default:()=>{
+    const [page,move]=deps.react.useState();
+    return {page,move,previousPage:null,motion:''};
+   }}
+ : deps[n]??require(n)});return exports;}
 function children(tree){return [tree,...(Array.isArray(tree)?tree:tree?.props?.children?[tree.props.children]:[]).flatMap(v=>Array.isArray(v)?v.flatMap(children):v&&typeof v==='object'?children(v):[])];}
 test('home products page through four cards, keeping the fifth hidden until next, with correct boundaries',()=>{
  let state=0;

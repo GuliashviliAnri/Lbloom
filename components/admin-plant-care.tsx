@@ -48,20 +48,3 @@ export function AdminPlantCare({draft,onChange,disabled}:{draft:Draft;onChange:C
   <p className="admin-field-hint">ცარიელი ველი საიტზე არ ჩანს.</p>
  </fieldset>;
 }
-
-/** "დეტალები" section on the furniture edit form. */
-export function AdminFurnitureDetails({draft,onChange,disabled}:{draft:Draft;onChange:Change;disabled:boolean}){
- const id=useId();
- return <fieldset disabled={disabled} className="admin-care">
-  <legend className="sr-only">დეტალები</legend>
-  <div className="admin-care-heading"><h2>დეტალები <span className="admin-new-badge">ახალი</span></h2></div>
-  <div className="admin-care-grid">
-   <TextField label="მასალა" value={draft.material} onChange={v=>onChange('material',v)} max={120} placeholder="თუჯი და ხე"/>
-   <fieldset className="admin-care-field"><legend>ზომები (სმ): სიგრძე × სიგანე × სიმაღლე</legend><div className="admin-height-range"><NumberInput label="სიგრძე, სმ" value={draft.length_cm} onChange={v=>onChange('length_cm',v)} max={2000}/><span aria-hidden="true">×</span><NumberInput label="სიგანე, სმ" value={draft.width_cm} onChange={v=>onChange('width_cm',v)} max={2000}/><span aria-hidden="true">×</span><NumberInput label="სიმაღლე, სმ" value={draft.height_cm} onChange={v=>onChange('height_cm',v)} max={2000}/></div></fieldset>
-   <div className="admin-care-field"><label htmlFor={id+'w'}>წონა (კგ)</label><input id={id+'w'} type="number" inputMode="decimal" min="0" max={2000} step="any" value={text(draft.weight_kg)} onChange={e=>onChange('weight_kg',e.target.value)}/></div>
-   <div className="admin-care-field"><label htmlFor={id+'l'}>მაქსიმალური დატვირთვა (კგ)</label><input id={id+'l'} type="number" inputMode="decimal" min="0" max={5000} step="any" value={text(draft.max_load_kg)} onChange={e=>onChange('max_load_kg',e.target.value)}/></div>
-   <div className="admin-care-wide"><TextField label="მოვლა და ზამთარში შენახვა" value={draft.care_note} onChange={v=>onChange('care_note',v)} max={600} multiline/></div>
-  </div>
-  <p className="admin-field-hint">ცარიელი ველი საიტზე არ ჩანს.</p>
- </fieldset>;
-}

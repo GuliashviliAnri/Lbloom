@@ -600,8 +600,7 @@ select, .admin-form select, .mobile-category select {
 .social-instagram > svg {color:#bb3680;}
 
 /* Compact service pages follow the garden center's existing palette. */
-.service-detail {width:min(1200px,calc(100% - 56px));}
-.service-detail {padding-block:18px 32px;}
+.service-detail {width:min(1200px,calc(100% - 56px));padding-block:18px 32px;}
 .service-detail .breadcrumbs {margin-bottom:20px;}
 .service-detail-layout {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;align-items:center;}
 .service-detail-layout .service-detail-image {display:block;width:100%;height:300px;object-fit:cover;border-radius:10px;margin:0;}
@@ -3435,78 +3434,6 @@ html, body {
 }
 
 
-/* LBLOOM — Sliding navbar */
-
-.site-nav.sliding-nav {
-  position: relative;
-  isolation: isolate;
-  gap: 8px;
-}
-
-.nav-sliding-pill {
-  position: absolute;
-  z-index: 0;
-  left: 0;
-  top: 0;
-  width: var(--pill-w, 0px);
-  height: var(--pill-h, 0px);
-  transform: translate(
-    var(--pill-x, 0px),
-    var(--pill-y, 0px)
-  );
-  opacity: var(--pill-opacity, 0);
-  background: #E0E5D9;
-  border-radius: 999px;
-  pointer-events: none;
-  transition:
-    transform 280ms cubic-bezier(.22,.8,.25,1),
-    width 280ms cubic-bezier(.22,.8,.25,1),
-    height 280ms ease,
-    opacity 160ms ease;
-}
-
-.sliding-nav a,
-.sliding-nav a:hover,
-.sliding-nav a[aria-current="page"] {
-  position: relative;
-  z-index: 1;
-  background: transparent;
-  border-color: transparent;
-  border-radius: 999px;
-  color: #465349;
-  font-weight: 500;
-  box-shadow: none;
-  transform: none;
-  text-decoration: none;
-}
-
-.sliding-nav a::after {
-  display: none;
-}
-
-.sliding-nav:not(:hover) a[aria-current="page"] {
-  background: #E4E7DC;
-}
-
-.sliding-nav a:focus-visible {
-  background: #E4E7DC;
-  outline: 2px solid #929B89;
-  outline-offset: 2px;
-}
-
-@media (min-width:1024px) and (max-width:1279px) {
-  .site-nav.sliding-nav {
-    gap: 4px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-sliding-pill {
-    transition: none;
-  }
-}
-
-
 /* Navbar consistent text */
 
 .site-header .site-nav a,
@@ -3516,25 +3443,6 @@ html, body {
   color: #465349 !important;
   font-weight: 500 !important;
   text-shadow: none !important;
-}
-
-
-/* LBLOOM — iOS-style spring animation */
-
-.nav-sliding-pill {
-  transition:
-    transform 450ms cubic-bezier(0.22, 1.15, 0.36, 1),
-    width 450ms cubic-bezier(0.22, 1.15, 0.36, 1),
-    height 450ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 200ms ease;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-sliding-pill {
-    transition: none;
-    will-change: auto;
-  }
 }
 
 
