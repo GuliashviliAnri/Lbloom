@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 import { plantSlugRedirects } from "./lib/slug-redirects";
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    root: __dirname,
+  },
+
   // The videos section was removed; old links and search results go to the home page.
   // /garden-stories?page=2 is served by the statically generated /garden-stories/page/2.
   async rewrites() {
