@@ -1,0 +1,514 @@
+/* =========================================
+   LBLOOM — Final palette and responsive fixes
+   ========================================= */
+
+/* Final colors */
+
+.site-shell {
+  --cream: #EDEAE5;
+  --surface: #F7F5F1;
+  --surface-soft: #E4E0D8;
+  --green: #45634A;
+  --ink: #26392C;
+  --muted: #626761;
+  --accent: #E4E7DC;
+  --line: #D8D5CD;
+  --line-strong: #929B89;
+  background: var(--cream);
+}
+
+body {
+  background: #EDEAE5;
+}
+
+.site-shell > footer.site-footer {
+  background: #45634A;
+}
+
+/* Main hero composition */
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);
+  align-items: stretch;
+  gap: 28px;
+  padding-block: 28px 24px;
+}
+
+.home-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(20px,3vw,40px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.home-hero-copy h1 {
+  font-size: clamp(28px,3vw,44px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.home-hero-copy > p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-hero-actions .button {
+  min-height: 50px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: #45634A;
+  border-color: #45634A;
+  color: #FFFFFF;
+  box-shadow: none;
+  transform: none;
+  transition: background-color .2s ease,
+              border-color .2s ease;
+}
+
+.home-hero-actions .button.secondary {
+  background: transparent;
+  border-color: #45634A;
+  color: #45634A;
+}
+
+.home-hero-actions .button:hover {
+  background: #526F55;
+  border-color: #526F55;
+  color: #FFFFFF;
+  transform: none;
+  box-shadow: none;
+}
+
+.home-hero-actions .button.secondary:hover {
+  background: #E4E7DC;
+  color: #45634A;
+  border-color: #45634A;
+  transform: none;
+  box-shadow: none;
+}
+
+.home-hero-info {
+  color: var(--muted);
+  margin-top: 8px;
+  gap: 8px 18px;
+  overflow-wrap: anywhere;
+}
+
+/* Garden stories */
+
+.hero-slides {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hero-slides-frame {
+  flex: 1;
+  min-width: 0;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.hero-slide-title {
+  font-size: clamp(19px,1.9vw,27px);
+  font-weight: 650;
+}
+
+.hero-slide-badge,
+.hero-slide-read {
+  background: #F7F5F1;
+  color: #45634A;
+  border-radius: 999px;
+}
+
+.hero-slides-all {
+  color: #45634A;
+}
+
+/* Consistent primary actions */
+
+.product-card .view,
+.search-submit,
+.filter-done.button {
+  background: #45634A;
+  border-color: #45634A;
+  color: #FFFFFF;
+}
+
+.product-card .view:hover,
+.search-submit:hover {
+  background: #526F55;
+}
+
+.round-filter input:checked {
+  background: #45634A;
+  border-color: #45634A;
+}
+
+.price-range {
+  accent-color: #45634A;
+}
+
+.round-filter input:focus-visible {
+  outline-color: #45634A;
+}
+
+/* Global viewport protection */
+
+html {
+  max-width: 100%;
+  overscroll-behavior: none;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overscroll-behavior: none;
+  overflow-x: clip;
+}
+
+.site-shell,
+.site-shell > main,
+.site-shell > header,
+.site-shell > footer {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.site-shell {
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+.site-shell *,
+.site-shell *::before,
+.site-shell *::after {
+  box-sizing: border-box;
+}
+
+.site-shell img,
+.site-shell video,
+.site-shell iframe {
+  max-width: 100%;
+}
+
+.site-shell .container {
+  min-width: 0;
+  max-width: calc(100% - 32px);
+  margin-inline: auto;
+}
+
+/* Prevent grid and flex overflow */
+
+.home-hero > *,
+.product-grid > *,
+.detail-grid > *,
+.location-grid > *,
+.service-grid > *,
+.care-grid > *,
+.plant-catalog > *,
+.site-footer-columns > *,
+.site-header-bar > *,
+.garden-workspace > *,
+.story-card-grid > * {
+  min-width: 0;
+}
+
+.plant-results,
+.product-gallery,
+.product-pager-frame,
+.home-product-pager,
+.catalog-slide-window,
+.garden-workspace,
+.garden-picker-grid,
+.location-map-panel,
+.location-copy,
+.story-detail-photo {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.product-card h3,
+.product-body p,
+.detail-copy h1,
+.detail-description,
+.contact-row strong,
+.site-footer-about,
+.site-footer-contact,
+.care-tile-value,
+.breadcrumbs {
+  overflow-wrap: anywhere;
+}
+
+/* Preserve internal scrolling */
+
+.home-product-pager .product-grid,
+.product-gallery .gallery,
+.yard-scroll,
+.site-menu {
+  overscroll-behavior: contain;
+}
+
+.yard-scroll {
+  max-width: 100%;
+}
+
+.site-menu {
+  max-width: 100%;
+  overscroll-behavior-y: contain;
+}
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+
+  .site-shell .container {
+    width: calc(100% - 40px);
+    max-width: calc(100% - 40px);
+  }
+
+  .refined-catalog {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .plant-results .catalog-products {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  .site-header-bar {
+    gap: 12px;
+  }
+
+  .site-header-actions {
+    flex-shrink: 0;
+  }
+
+  .product-size-options {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 899px) {
+
+  .home-hero {
+    grid-template-columns: minmax(0,1fr);
+    gap: 18px;
+    padding-block: 20px;
+  }
+
+  .home-hero-copy {
+    padding: 26px;
+    border-radius: 20px;
+  }
+
+  .hero-slides-frame {
+    flex: none;
+    border-radius: 20px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+  .site-shell .container {
+    width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
+  }
+
+  .home-hero-copy {
+    padding: 22px 20px;
+    border-radius: 18px;
+  }
+
+  .home-hero-copy h1 {
+    font-size: clamp(25px,6vw,34px);
+    line-height: 1.4;
+  }
+
+  .home-hero-copy > p {
+    font-size: 15px;
+  }
+
+  .home-hero-actions {
+    gap: 10px;
+  }
+
+  .home-hero-actions .button {
+    flex: 1 1 120px;
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .home-hero-info {
+    font-size: 12px;
+  }
+
+  .hero-slides-frame {
+    border-radius: 18px;
+  }
+
+  .plant-results .catalog-products {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .catalog-products .product-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .catalog-products .product-bottom .view {
+    margin-left: auto;
+    max-width: 100%;
+  }
+
+  .search-pill {
+    gap: 6px;
+    padding-left: 12px;
+  }
+
+  .search-pill input {
+    min-width: 0;
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .search-submit {
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+
+  .filter-panel.is-open {
+    max-width: 100%;
+    padding: 18px;
+  }
+
+  .product-detail .detail-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 18px;
+  }
+
+  .product-detail .detail-copy {
+    min-width: 0;
+    padding: 18px;
+  }
+
+  .product-detail .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .product-detail .contact-actions .button {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+
+  .product-size-options button {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 100px;
+  }
+
+  .location-section .location-grid {
+    grid-template-columns: minmax(0,1fr);
+    max-width: 100%;
+  }
+
+  .location-map-panel iframe {
+    width: 100%;
+  }
+
+  .site-footer-columns {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .site-footer-bottom,
+  .site-footer-bottom-links {
+    flex-wrap: wrap;
+  }
+
+  .site-menu-actions {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .site-menu-actions .button {
+    min-width: 0;
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 389px) {
+
+  .site-shell .container {
+    width: calc(100% - 24px);
+    max-width: calc(100% - 24px);
+  }
+
+  .plant-results .catalog-products {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .home-hero-copy {
+    padding: 18px 16px;
+  }
+
+  .home-hero-copy h1 {
+    font-size: 25px;
+  }
+
+  .site-header-bar {
+    gap: 8px;
+  }
+
+  .site-header-actions {
+    gap: 6px;
+  }
+
+  .site-header .brand b {
+    font-size: 17px;
+  }
+
+  .site-header .brand small {
+    font-size: 10px;
+  }
+
+  .site-header .brand img,
+  .site-header.is-scrolled .brand img {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-actions .button {
+    transition: none;
+    transform: none;
+  }
+}

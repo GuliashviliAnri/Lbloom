@@ -1,0 +1,391 @@
+/* LBLOOM — Reference Hero and scroll corrections */
+
+html {
+  scroll-behavior: auto;
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: none;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: auto;
+}
+
+.site-shell {
+  overflow-x: visible;
+}
+
+.home-product-pager .product-grid,
+.product-gallery .gallery,
+.yard-scroll,
+.hero-slides {
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+}
+
+.hero-slides {
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Dark footer */
+
+.site-shell > footer.site-footer {
+  background: #203D2B;
+  color: #E4E7DC;
+}
+
+/* Reference hero */
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
+  align-items: center;
+  gap: clamp(24px,3vw,44px);
+  padding-block: 22px 20px;
+}
+
+.home-hero-copy {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 8px 0;
+  min-width: 0;
+}
+
+.home-hero-copy h1 {
+  font-size: clamp(28px,2.85vw,44px);
+  line-height: 1.22;
+  font-weight: 750;
+  letter-spacing: -.025em;
+  color: #26392C;
+  margin: 0 0 12px;
+  overflow-wrap: normal;
+}
+
+.home-hero-copy > p {
+  font-size: clamp(14px,1.2vw,17px);
+  font-weight: 400;
+  line-height: 1.6;
+  color: #626761;
+  max-width: 44ch;
+  margin: 0 0 16px;
+}
+
+.home-hero-actions {
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.home-hero-actions .button {
+  min-height: 44px;
+  padding: 9px 24px;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 999px;
+  background: #45634A;
+  border: 1px solid #45634A;
+  color: #FFFFFF;
+  box-shadow: none;
+  transform: none;
+}
+
+.home-hero-actions .button.secondary {
+  background: transparent;
+  border-color: #45634A;
+  color: #26392C;
+}
+
+.home-hero-actions .button:hover {
+  background: #526F55;
+  border-color: #526F55;
+  transform: none;
+  box-shadow: none;
+}
+
+.home-hero-actions .button.secondary:hover {
+  background: #E4E7DC;
+  border-color: #45634A;
+  color: #26392C;
+  transform: none;
+  box-shadow: none;
+}
+
+.home-hero-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #626761;
+}
+
+.home-hero-info li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.home-hero-info li svg {
+  flex-shrink: 0;
+  color: #45634A;
+}
+
+/* Slideshow */
+
+.hero-slides {
+  display: block;
+  min-width: 0;
+  position: relative;
+}
+
+.hero-slides-frame,
+.home-hero-photo {
+  flex: none;
+  aspect-ratio: 2.15 / 1;
+  border-radius: 17px;
+}
+
+.hero-slides-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-slide::after {
+  background: linear-gradient(
+    180deg,
+    transparent 20%,
+    rgba(12,26,16,.3) 48%,
+    rgba(12,26,16,.88) 100%
+  );
+}
+
+.hero-slide-badge {
+  top: 15px;
+  left: 24px;
+  padding: 6px 15px;
+  background: #F7F5F1;
+  color: #26392C;
+  font-size: 12px;
+}
+
+.hero-slide-copy {
+  left: 30px;
+  right: 120px;
+  bottom: 15px;
+  gap: 5px;
+}
+
+.hero-slide .story-date {
+  font-size: 12px;
+  color: #FFFFFF;
+}
+
+.hero-slide-title {
+  font-size: clamp(17px,1.65vw,25px);
+  line-height: 1.2;
+  font-weight: 750;
+  -webkit-line-clamp: 3;
+}
+
+.hero-slide-read {
+  min-height: 33px;
+  padding: 6px 16px;
+  margin-top: 3px;
+  font-size: 12px;
+  border-radius: 7px;
+  background: #F7F5F1;
+  color: #26392C;
+}
+
+.hero-slide-dots {
+  right: 14px;
+  bottom: 10px;
+}
+
+.hero-slide-dots button {
+  width: 23px;
+  height: 30px;
+}
+
+.hero-slide-dots button span {
+  width: 6px;
+  height: 6px;
+}
+
+.hero-slide-dots button[aria-current=true] span {
+  width: 17px;
+}
+
+.hero-arrow {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #D8D5CD;
+  border-radius: 50%;
+  background: #F7F5F1;
+  color: #26392C;
+  box-shadow: 0 2px 8px #00000015;
+  padding: 0;
+  cursor: pointer;
+}
+
+.hero-prev {
+  left: 8px;
+}
+
+.hero-next {
+  right: 8px;
+}
+
+.hero-arrow:hover {
+  background: #E4E7DC;
+}
+
+.hero-slides-all {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 2px;
+  font-size: 11px;
+  min-height: 24px;
+  color: #626761;
+}
+
+.home-hero:has(.hero-slides) {
+  margin-bottom: 12px;
+}
+
+/* Tablet */
+
+@media (max-width: 1023px) {
+  .home-hero {
+    gap: 24px;
+  }
+
+  .hero-slides-frame,
+  .home-hero-photo {
+    aspect-ratio: 1.8 / 1;
+  }
+
+  .hero-slide-copy {
+    right: 40px;
+    bottom: 40px;
+    left: 24px;
+  }
+}
+
+@media (max-width: 899px) {
+  .home-hero {
+    grid-template-columns: minmax(0,1fr);
+    gap: 18px;
+    padding-block: 20px;
+  }
+
+  .home-hero-copy {
+    padding: 0;
+  }
+
+  .home-hero-copy h1 {
+    max-width: 24ch;
+    font-size: clamp(28px,4.5vw,38px);
+  }
+
+  .hero-slides-frame,
+  .home-hero-photo {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .home-hero {
+    padding-block: 18px;
+    gap: 18px;
+  }
+
+  .home-hero-copy h1 {
+    font-size: clamp(26px,6.8vw,34px);
+    margin-bottom: 10px;
+  }
+
+  .home-hero-copy > p {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .home-hero-actions {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .home-hero-actions .button {
+    flex: 1 1 120px;
+    min-height: 44px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+
+  .home-hero-info {
+    font-size: 11px;
+    gap: 8px 12px;
+  }
+
+  .hero-slides-frame,
+  .home-hero-photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+  }
+
+  .hero-slide-badge {
+    left: 16px;
+    top: 14px;
+    font-size: 11px;
+  }
+
+  .hero-slide-copy {
+    left: 18px;
+    right: 18px;
+    bottom: 36px;
+    gap: 5px;
+  }
+
+  .hero-slide-title {
+    font-size: clamp(17px,4.5vw,21px);
+  }
+
+  .hero-slide .story-date {
+    font-size: 11px;
+  }
+
+  .hero-arrow {
+    width: 30px;
+    height: 30px;
+  }
+
+  .hero-prev {
+    left: 6px;
+  }
+
+  .hero-next {
+    right: 6px;
+  }
+
+  .hero-slide-dots {
+    left: auto;
+    right: 12px;
+    bottom: 4px;
+  }
+}

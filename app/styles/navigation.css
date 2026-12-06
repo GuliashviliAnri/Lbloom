@@ -1,0 +1,132 @@
+/* LBLOOM — Refined navbar hover */
+
+.site-nav {
+  gap: 8px;
+}
+
+.site-nav a {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  transition: background-color .18s ease,
+              color .18s ease;
+}
+
+.site-nav a:hover {
+  background: #E4E7DC;
+  border-color: transparent;
+  color: #45634A;
+  box-shadow: none;
+  transform: none;
+  text-decoration: none;
+}
+
+.site-nav a[aria-current="page"] {
+  background: #E4E7DC;
+  border-color: transparent;
+  color: #45634A;
+}
+
+.site-nav a::after {
+  display: none;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .site-nav {
+    gap: 4px;
+  }
+
+  .site-nav a {
+    padding: 9px 7px;
+  }
+}
+
+
+.site-nav a {
+  border-radius: 24px;
+}
+
+
+/* Navbar consistent text */
+
+.site-header .site-nav a,
+.site-header .site-nav a:hover,
+.site-header .site-nav a:active,
+.site-header .site-nav a[aria-current="page"] {
+  color: #465349 !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+}
+
+
+/* LBLOOM — Matte Jelly Navigation */
+
+.site-nav.jelly-nav {
+  position: relative;
+  isolation: isolate;
+  gap: 8px;
+}
+
+.jelly-nav-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  border-radius: 999px;
+  background: #E0E5D9;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: center;
+  transition: opacity 150ms ease;
+  will-change: transform;
+}
+
+.site-header .jelly-nav a,
+.site-header .jelly-nav a:hover,
+.site-header .jelly-nav a:active {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 999px;
+  color: #59665C !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transform: none !important;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.site-header .jelly-nav a[aria-current="page"] {
+  color: #34483A !important;
+  font-weight: 500 !important;
+}
+
+.jelly-nav a::after,
+.jelly-nav a::before {
+  display: none;
+}
+
+.jelly-nav a:focus-visible {
+  outline: 2px solid #929B89;
+  outline-offset: 2px;
+}
+
+@media (min-width:1024px) and (max-width:1279px) {
+  .site-nav.jelly-nav {
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jelly-nav-pill {
+    transition: none;
+    will-change: auto;
+  }
+}

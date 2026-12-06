@@ -1,0 +1,144 @@
+/* LBLOOM — Stories and native scrolling */
+
+/* Natural vertical scrolling */
+
+html, body {
+  scroll-behavior: auto !important;
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: auto;
+  overflow-x: clip;
+}
+
+.site-shell {
+  overflow: visible;
+}
+
+/* Stable header dimensions */
+
+.site-header-bar,
+.site-header.is-scrolled .site-header-bar {
+  min-height: 72px;
+  transition: none;
+}
+
+.site-header .brand img,
+.site-header.is-scrolled .brand img {
+  width: 44px;
+  height: 44px;
+  transition: none;
+}
+
+.site-shell > header.site-header,
+.site-shell > header.site-header.is-scrolled {
+  background: #F7F5F1;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: none;
+}
+
+/* Keep vertical scrolling natural inside carousels */
+
+.home-product-pager .product-grid,
+.product-gallery .gallery,
+.yard-scroll {
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+}
+
+/* Uniform story cards */
+
+.stories-page .story-card-grid,
+.stories-page .stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-items: stretch;
+  gap: 22px;
+  padding: 0;
+  margin: 0 0 22px;
+  list-style: none;
+}
+
+.stories-page .story-card-grid > li,
+.stories-page .stories-grid > li {
+  min-width: 0;
+  display: flex;
+}
+
+.stories-page .story-card-v2 {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: #F7F5F1;
+  border: 1px solid #D8D5CD;
+}
+
+.stories-page .story-card-v2-photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.stories-page .story-card-v2-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: none;
+}
+
+.stories-page .story-card-v2:hover img {
+  transform: none;
+}
+
+.stories-page .story-card-v2-body {
+  padding: 16px 18px 10px;
+  gap: 8px;
+}
+
+.stories-page .story-card-v2 h3 {
+  font-size: 17px;
+  line-height: 1.5;
+  min-height: 4.5em;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.stories-page .story-card-v2-more {
+  margin-top: auto;
+  color: #45634A;
+}
+
+@media (max-width: 1023px) {
+  .stories-page .story-card-grid,
+  .stories-page .stories-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 599px) {
+  .stories-page .story-card-grid,
+  .stories-page .stories-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+  }
+
+  .stories-page .story-card-v2 h3 {
+    font-size: 16px;
+    min-height: 0;
+  }
+
+  .stories-page .story-card-v2-body {
+    padding: 14px 16px 8px;
+  }
+}
+
+@media (max-width: 389px) {
+  .site-header .brand img,
+  .site-header.is-scrolled .brand img {
+    width: 36px;
+    height: 36px;
+  }
+}
