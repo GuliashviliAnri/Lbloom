@@ -1,3 +1,4 @@
+import LazyMap from './lazy-map';
 import {SectionHeader} from './site-ui';
 export {Button,SectionHeader} from './site-ui';
 import {Header} from './site-header';
@@ -39,7 +40,7 @@ export function Footer({settings:s}:{settings:Settings}){
   <div className="site-footer-cta"><div><h2>მოდი ელიავაზე ან მოგვწერე</h2><p>მცენარეს ცოცხლად გაჩვენებთ და შეგირჩევთ.</p></div>
    <div className="site-footer-cta-actions"><a className="site-footer-call" href={phoneHref(s.phone)}>დარეკვა: {s.phone}</a>{s.whatsapp_url&&<a className="site-footer-whatsapp" href={s.whatsapp_url} target="_blank" rel="noopener noreferrer">WhatsApp</a>}</div></div>
   <div className="site-footer-columns">
-   <div className="site-footer-about"><a href="/" className="brand"><img src="/logo-mark.webp" alt="" width={44} height={44}/><span><b>LBLOOM</b><small>საბაღე ცენტრი</small></span></a><p>მცენარეები და ეზოს ავეჯი ელიავას ბაზრობაზე, თბილისში.</p><SocialIconLinks settings={s}/></div>
+   <div className="site-footer-about"><a href="/" className="brand"><img src="/logo-mark-ui.webp" alt="" width={44} height={44}/><span><b>LBLOOM</b><small>საბაღე ცენტრი</small></span></a><p>მცენარეები და ეზოს ავეჯი ელიავას ბაზრობაზე, თბილისში.</p><SocialIconLinks settings={s}/></div>
    <nav aria-labelledby="footer-nav-title"><h3 id="footer-nav-title">ნავიგაცია</h3><ul>{nav.map(([name,href])=><li key={href}><a href={href}>{name}</a></li>)}</ul></nav>
    <nav aria-labelledby="footer-cat-title"><h3 id="footer-cat-title">კატეგორიები</h3><ul>{footerCategories.map(([name,href])=><li key={href}><a href={href}>{name}</a></li>)}</ul></nav>
    <div className="site-footer-contact"><h3>კონტაქტი</h3><ul><li>{georgianAddress(s.address)}</li><li><a href={phoneHref(s.phone)}>{s.phone}</a></li><li>ყოველდღე {s.working_hours}</li><li>მიტანა Yandex ტაქსით</li></ul></div>
@@ -59,7 +60,7 @@ export function LocationMap({settings:s}:{settings:Settings}){
  // Only Google's own embed address goes into the frame.
  const embed=/^https:\/\/(www\.)?google\.com\/maps\/embed\?/.test(s.google_maps_embed_url)||/^https:\/\/maps\.google\.com\/maps\?/.test(s.google_maps_embed_url)?s.google_maps_embed_url:'';
  return <div className="location-map-panel"><div className="map">
-  {embed?<iframe title="Lbloom ლოკაცია Google Maps-ზე" src={embed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>:<div className="map-empty"><MapPin size={36}/><h3>გვეწვიეთ საბაღე ცენტრში</h3><p>ზუსტი მისამართი დააზუსტეთ ტელეფონით.</p><a href={phoneHref(s.phone)}>{s.phone}</a></div>}
+  {embed?<LazyMap src={embed}/>:<div className="map-empty"><MapPin size={36}/><h3>გვეწვიეთ საბაღე ცენტრში</h3><p>ზუსტი მისამართი დააზუსტეთ ტელეფონით.</p><a href={phoneHref(s.phone)}>{s.phone}</a></div>}
  </div>{s.google_maps_url?<a className="button location-route" href={s.google_maps_url} target="_blank" rel="noopener noreferrer"><MapPin size={18}/>მარშრუტის გახსნა<DirectionIcon/></a>:<p className="muted">ზუსტი ლოკაცია მალე დაემატება.</p>}</div>;
 }
 /** Contact block (icon rows, social buttons, map). Home and /location show it with a section heading;
