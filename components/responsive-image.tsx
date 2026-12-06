@@ -2,7 +2,8 @@
 /* eslint-disable @next/next/no-img-element -- Prebuilt responsive WebP assets also work in the Sites runtime. */
 import {useEffect,useRef,useState,type ComponentProps} from 'react';
 import manifest from '@/lib/image-assets.json';
-const assets=manifest as Record<string,{src:string;srcSet:string;avifSrcSet?:string;width:number;height:number}>;
+import catalogManifest from '@/lib/catalog-image-assets.json';
+const assets={...manifest,...catalogManifest} as Record<string,{src:string;srcSet:string;avifSrcSet?:string;width:number;height:number}>;
 /**
  * Every image gets explicit width/height (prebuilt size, or the caller's hint) so the page never jumps,
  * and loads lazily unless it is marked as the first visible image (fetchPriority="high" or loading="eager").
