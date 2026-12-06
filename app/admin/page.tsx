@@ -16,7 +16,7 @@ import {draftFingerprint,useAdminUnsavedChanges} from '@/components/admin-unsave
 import AdminCategoryPicker,{type AdminCategory} from '@/components/admin-category-picker';
 import {HeightInput,FurnitureMeasurements} from '@/components/admin-measurements';
 import {heightInCentimeters} from '@/lib/measurements';
-import {prepareImage} from '@/lib/prepare-image';
+import {prepareImageVariants} from '@/lib/prepare-image';
 import Price from '@/components/price';
 import {settings as defaultSettings} from '@/lib/data';
 import {defaultPlantFilters} from '@/lib/admin-categories';
@@ -63,10 +63,23 @@ async function upload(files:FileList|null,field:string){
  setUploading(true);setMessage('');const urls:string[]=[];
  try{
   for(const original of list){
-   const file=await prepareImage(original,1600);
-   const bucket='product-images';const name=crypto.randomUUID()+'.'+file.type.split('/')[1];
-   const {error}=await supabase.storage.from(bucket).upload(name,file,{contentType:file.type,cacheControl:'31536000',upsert:false});if(error)throw error;
-   urls.push(supabase.storage.from(bucket).getPublicUrl(name).data.publicUrl);
+   const variants=await prepareImageVariants(original);
+   const storage=supabase.storage.from('product-images');
+   const folder='v2/'+crypto.randomUUID();
+   const widths=variants.map(v=>v.width).join('-');
+   const uploaded:string[]=[];
+   try{
+    for(const variant of variants){
+     const path=folder+'/'+widths+'/'+variant.width+'.webp';
+     const {error}=await storage.upload(path,variant.file,{contentType:'image/webp',cacheControl:'31536000',upsert:false});
+     if(error)throw error;
+     uploaded.push(path);
+    }
+    urls.push(storage.getPublicUrl(uploaded[uploaded.length-1]).data.publicUrl);
+   }catch(error){
+    if(uploaded.length)await storage.remove(uploaded);
+    throw error;
+   }
   }
  }catch{setMessage('ფოტოს ატვირთვა ვერ მოხერხდა. სცადეთ ხელახლა.')}
  finally{

@@ -9,6 +9,18 @@ const assets=manifest as Record<string,{src:string;srcSet:string;avifSrcSet?:str
  * If a photo is missing or cannot be decoded it is hidden, so the frame's placeholder (a light background
  * with a leaf, see .photo-frame rules in globals.css) shows instead of an empty white box.
  */
+
+function storageSrcSet(src:unknown){
+ if(typeof src!=='string')return undefined;
+ const match=src.match(
+  /^(https:\/\/sdmnhcjtppqkmdvkzocm\.supabase\.co\/storage\/v1\/object\/public\/product-images\/v2\/[a-f0-9-]+\/)([0-9-]+)\/([0-9]+)\.webp$/
+ );
+ if(!match)return undefined;
+ return match[2].split('-')
+  .map(width=>`${match[1]}${match[2]}/${width}.webp ${width}w`)
+  .join(', ');
+}
+
 export default function ResponsiveImage({src,alt='',sizes='(max-width:767px) 72vw, (max-width:1023px) 46vw, 25vw',loading,fetchPriority,width=800,height=800,onError,ref:outerRef,...props}:ComponentProps<'img'>){
  const asset=typeof src==='string'?assets[src]:undefined;
  const [failed,setFailed]=useState(false);
@@ -18,7 +30,7 @@ export default function ResponsiveImage({src,alt='',sizes='(max-width:767px) 72v
  // An image that already failed before the page became interactive never fires onError again.
  useEffect(()=>{const img=ref.current;if(img?.complete&&img.naturalWidth===0&&img.currentSrc)setFailed(true)},[src]);
  if(!src||failed)return null;
- const img = <img ref={setRef} decoding="async" loading={loading??(fetchPriority==='high'?'eager':'lazy')} fetchPriority={fetchPriority} width={asset?.width??width} height={asset?.height??height} {...props} src={asset?.src??src} alt={alt} srcSet={asset?.srcSet} sizes={asset?sizes:undefined} onError={event=>{setFailed(true);onError?.(event)}}/>;
+ const img = <img ref={setRef} decoding="async" loading={loading??(fetchPriority==='high'?'eager':'lazy')} fetchPriority={fetchPriority} width={asset?.width??width} height={asset?.height??height} {...props} src={asset?.src??src} alt={alt} srcSet={asset?.srcSet??storageSrcSet(src)} sizes={asset||storageSrcSet(src)?sizes:undefined} onError={event=>{setFailed(true);onError?.(event)}}/>;
 
  return asset?.avifSrcSet
   ? <picture style={{display:'contents'}}>
