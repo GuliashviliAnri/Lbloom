@@ -5,7 +5,6 @@ import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import type {GardenStory} from '@/lib/types';
 import ResponsiveImage from './responsive-image';
 import StoryDate from './story-date';
-import DirectionIcon from './direction-icon';
 
 const motionQuery='(prefers-reduced-motion: reduce)';
 const subscribe=(callback:()=>void)=>{const media=window.matchMedia(motionQuery);media.addEventListener('change',callback);return()=>media.removeEventListener('change',callback);};
@@ -40,7 +39,7 @@ export default function HeroSlideshow({stories}:{stories:GardenStory[]}){
    {slides.map((story,i)=>{const current=i===active;return <a key={story.id} href={'/garden-stories/'+story.slug} className={'hero-slide'+(current?' is-active':'')} aria-hidden={!current} tabIndex={current?0:-1} inert={!current}>
     <ResponsiveImage src={story.image_url} alt="" width={1200} height={900} sizes="(max-width:899px) 100vw, 52vw" loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':undefined}/>
     <span className="hero-slide-badge">საბაღე ამბები</span>
-    <span className="hero-slide-copy"><StoryDate value={story.created_at}/><span className="hero-slide-title">{story.title}</span><span className="hero-slide-read">წაიკითხე</span></span>
+    <span className="hero-slide-copy"><StoryDate value={story.created_at}/><span className="hero-slide-title">{story.title}</span></span>
    </a>})}
   </div>
   {count>1&&<>
@@ -55,6 +54,5 @@ export default function HeroSlideshow({stories}:{stories:GardenStory[]}){
   </>}
   {count>1&&<div className="hero-slide-dots">{slides.map((story,i)=><button key={story.id} type="button" aria-label={'სტატია '+(i+1)+' '+count+'-დან'} aria-current={i===active?'true':undefined} onClick={()=>go(i)}><span/></button>)}</div>}
   </div>
-  <a className="hero-slides-all" href="/garden-stories">ყველა ამბავი<DirectionIcon size={16}/></a>
  </div>;
 }

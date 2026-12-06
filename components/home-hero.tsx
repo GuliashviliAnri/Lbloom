@@ -17,7 +17,7 @@ export default function HomeHero({settings:s,stories=[]}:{settings:Settings;stor
    <h1>Lbloom: საბაღე ცენტრი ელიავას ბაზრობაზე, თბილისი</h1>
    <p>მცენარეები, ეზოს ავეჯი და პროფესიონალური სერვისები ერთ სივრცეში.</p>
    <div className="home-hero-actions"><a className="button" href="/plants">მცენარეები</a><a className="button secondary" href="/furniture">ეზოს ავეჯი</a></div>
-   <ul className="home-hero-info"><li><MapPin size={15} aria-hidden="true"/>{address}</li><li><Clock size={15} aria-hidden="true"/>ყოველდღე {s.working_hours}</li><li><Truck size={15} aria-hidden="true"/>მიტანა Yandex-ით</li></ul>
+   <ul className="home-hero-info"><li><MapPin size={15} aria-hidden="true"/>{address}</li><li><Clock size={15} aria-hidden="true"/>ყოველდღე {s.working_hours}</li><li><Truck size={15} aria-hidden="true"/>მიტანა თბილისში</li></ul>
   </div>
   {stories.length?<HeroSlideshow stories={stories}/>:<div className="home-hero-photo"><ResponsiveImage src={photo} alt="Lbloom-ის საბაღე ცენტრი ელიავას ბაზრობაზე" width={1448} height={1086} sizes="(max-width:767px) 100vw, 50vw" fetchPriority="high"/></div>}
  </section>;
