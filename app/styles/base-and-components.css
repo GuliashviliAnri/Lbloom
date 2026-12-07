@@ -1548,3 +1548,13 @@ html {scroll-padding-top:96px;}
 .hero-slides-frame {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9d7bd' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center 40%;background-size:56px;}
 .product-image,.story-card-v2-photo,.garden-picker-image,.service-row-photo,.story-featured-photo,.home-hero-photo {background-color:var(--accent);}
 .social-icon-links a svg {display:block;flex:0 0 auto;}
+
+/* Preserve each homepage product row's natural height while it slides. */
+@media (min-width:768px) {
+ .home-product-pager .catalog-slide-window.page-next,
+ .home-product-pager .catalog-slide-window.page-previous {display:grid;grid-template-columns:minmax(0,1fr);align-items:start;}
+ .home-product-pager .catalog-slide-window > .product-grid {grid-area:1 / 1;align-self:start;width:100%;}
+ .home-product-pager .catalog-slide-window > .catalog-slide-out {position:relative;inset:auto;}
+ .home-product-pager .catalog-slide-window > .catalog-slide-in {position:relative;}
+ .home-product-pager .catalog-slide-window:is(.page-next,.page-previous) .product-card .product-image > img {transition:none;transform:none;}
+}
