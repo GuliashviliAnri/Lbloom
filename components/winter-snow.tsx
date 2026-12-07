@@ -81,9 +81,12 @@ export default function WinterSnow(){
     const css=getComputedStyle(el);
     if(css.display==='none'||css.visibility!=='visible'||css.opacity==='0')continue;
     const left=parseFloat(css.borderTopLeftRadius)||0,right=parseFloat(css.borderTopRightRadius)||0;
+    // Decorate rounded panels only, never straight dividers or separator lines.
+    const rounded=left>3&&right>3;
+    if(!rounded)continue;
     const bordered=parseFloat(css.borderTopWidth)>0&&!['none','hidden'].includes(css.borderTopStyle);
-    const rounded=Math.max(left,right)>3&&(css.backgroundColor!=='rgba(0, 0, 0, 0)'||css.backgroundImage!=='none'||css.overflow==='hidden');
-    if(!bordered&&!rounded)continue;
+    const panel=css.backgroundColor!=='rgba(0, 0, 0, 0)'||css.backgroundImage!=='none'||css.overflow==='hidden'||css.overflow==='clip';
+    if(!bordered&&!panel)continue;
     if(accepted.some(b=>Math.abs(b.left-rect.left)<3&&Math.abs(b.top-rect.top)<3&&Math.abs(b.width-rect.width)<5))continue;
     accepted.push(rect);
     pending.push({el,shadow:css.boxShadow});
