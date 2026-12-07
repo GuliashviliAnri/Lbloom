@@ -8,21 +8,28 @@ const CONFIG = {mobileLimit:110, desktopLimit:300, density:5100, scanDelay:150, 
 const SELECTOR = 'main div,main article,main section,main a,main aside,main figure,main form,main fieldset,main li,footer div';
 const MARK = 'data-lbloom-snow';
 const CSS = `
-[data-lbloom-snow]::before {
- content:"";position:absolute;pointer-events:none;z-index:5;
- top:0;left:0;right:0;height:var(--lb-snow-depth,7px);
- border-radius:var(--lb-snow-left,0px) var(--lb-snow-right,0px) 45% 35% / var(--lb-snow-left,0px) var(--lb-snow-right,0px) 3px 3px;
- background:linear-gradient(180deg,#fff 0%,#fafcfd 65%,#e1e9ed 100%);
- box-shadow:0 1px 2px #60778230;
- clip-path:polygon(0 0,100% 0,100% 100%,97% 78%,94% 60%,90% 53%,85% 68%,80% 48%,74% 55%,68% 42%,61% 63%,55% 48%,48% 58%,41% 43%,34% 65%,27% 48%,21% 58%,15% 43%,10% 62%,5% 74%,0 100%);
- animation:lbloom-snow-depth 19s ease-in-out infinite alternate;
+/* Outer shadows are painted outside the border, even on overflow:hidden cards.
+   They share the element's own scrolling and rounded-corner geometry. */
+[data-lbloom-snow] {
+ box-shadow:
+   0 calc(-1 * var(--lb-snow-depth,6px)) 0 -1px #fcfdff,
+   0 calc(-.55 * var(--lb-snow-depth,6px)) 2px 0 #f5f8fa,
+   var(--lb-snow-original-shadow,0 0 0 0 transparent) !important;
 }
-@keyframes lbloom-snow-depth {from{opacity:.86}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){[data-lbloom-snow]::before{display:none}}
+/* Give the existing horizontal carousel enough paint space above the cards.
+   Equal negative margin keeps its original layout position. */
+.site-shell:has([data-lbloom-snow]) .home-product-pager .product-grid,
+.site-shell:has([data-lbloom-snow]) .home-product-pager .catalog-slide-window {
+ padding-top:12px;
+ margin-top:-12px;
+}
+@media(prefers-reduced-motion:reduce){
+ [data-lbloom-snow]{box-shadow:var(--lb-snow-original-shadow,none)!important}
+}
 `;
 
 type Flake = {x:number;y:number;r:number;speed:number;phase:number;alpha:number};
-type Target = {position:string; depth:string; left:string; right:string; mass:number};
+type Target = {depth:string; shadow:string; mass:number};
 
 function makeFlake(width:number,height:number,initial=false):Flake {
  return {x:Math.random()*width,y:initial?Math.random()*height:-5-Math.random()*45,
@@ -54,10 +61,8 @@ export default function WinterSnow(){
 
   function removeTarget(el:HTMLElement,target:Target){
    el.removeAttribute(MARK);
-   restoreProperty(el.style,'position',target.position);
    restoreProperty(el.style,'--lb-snow-depth',target.depth);
-   restoreProperty(el.style,'--lb-snow-left',target.left);
-   restoreProperty(el.style,'--lb-snow-right',target.right);
+   restoreProperty(el.style,'--lb-snow-original-shadow',target.shadow);
    targets.delete(el);
   }
 
@@ -68,7 +73,7 @@ export default function WinterSnow(){
    if(!root)return;
    for(const [el,target] of targets)if(!el.isConnected||!root.contains(el))removeTarget(el,target);
    const accepted:DOMRect[]=[];
-   const pending:{el:HTMLElement;position:string;left:number;right:number}[]=[];
+   const pending:{el:HTMLElement;shadow:string}[]=[];
    for(const el of root.querySelectorAll<HTMLElement>(SELECTOR)){
     if(el.closest('header,nav,button,[inert],[aria-hidden="true"]')||el.matches('img,svg,input,textarea,select'))continue;
     const rect=el.getBoundingClientRect();
@@ -80,25 +85,20 @@ export default function WinterSnow(){
     const rounded=Math.max(left,right)>3&&(css.backgroundColor!=='rgba(0, 0, 0, 0)'||css.backgroundImage!=='none'||css.overflow==='hidden');
     if(!bordered&&!rounded)continue;
     if(accepted.some(b=>Math.abs(b.left-rect.left)<3&&Math.abs(b.top-rect.top)<3&&Math.abs(b.width-rect.width)<5))continue;
-    if(!targets.has(el)){
-     const before=getComputedStyle(el,'::before').content;
-     if(before!=='none'&&before!=='normal')continue;
-    }
     accepted.push(rect);
-    pending.push({el,position:css.position,left:Math.min(left,rect.width/2,rect.height/2),right:Math.min(right,rect.width/2,rect.height/2)});
+    pending.push({el,shadow:css.boxShadow});
    }
    const eligible=new Set(pending.map(p=>p.el));
    for(const [el,target] of targets)if(!eligible.has(el))removeTarget(el,target);
-   for(const {el,position,left,right} of pending){
+   for(const {el,shadow} of pending){
     if(!targets.has(el)){
-     const target={position:el.style.getPropertyValue('position'),depth:el.style.getPropertyValue('--lb-snow-depth'),left:el.style.getPropertyValue('--lb-snow-left'),right:el.style.getPropertyValue('--lb-snow-right'),mass:6};
+     const target={depth:el.style.getPropertyValue('--lb-snow-depth'),shadow:el.style.getPropertyValue('--lb-snow-original-shadow'),mass:6};
      targets.set(el,target);
-     if(position==='static')el.style.position='relative';
+     el.style.setProperty('--lb-snow-original-shadow',shadow==='none'?'0 0 0 0 transparent':shadow);
      el.style.setProperty('--lb-snow-depth','6px');
      el.setAttribute(MARK,'');
     }
-    el.style.setProperty('--lb-snow-left',left+'px');
-    el.style.setProperty('--lb-snow-right',right+'px');
+
    }
   }
 
