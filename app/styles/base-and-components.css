@@ -1558,3 +1558,14 @@ html {scroll-padding-top:96px;}
  .home-product-pager .catalog-slide-window > .catalog-slide-in {position:relative;}
  .home-product-pager .catalog-slide-window:is(.page-next,.page-previous) .product-card .product-image > img {transition:none;transform:none;}
 }
+
+/* Equal furniture card dimensions across every homepage carousel page. */
+@media (min-width:768px) {
+ .home-product-pager .furniture-card .product-image {flex:none;}
+ .home-product-pager .furniture-card .product-body {flex:none;display:grid;grid-template-rows:48px 63px 60px;gap:4px;}
+ .home-product-pager .furniture-card .product-body > h3,
+ .home-product-pager .furniture-card .product-body > p {margin:0;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}
+ .home-product-pager .furniture-card .product-body > h3 {-webkit-line-clamp:2;}
+ .home-product-pager .furniture-card .product-body > p {-webkit-line-clamp:3;}
+ .home-product-pager .furniture-card .product-bottom {margin-top:0;align-self:end;min-width:0;}
+}
